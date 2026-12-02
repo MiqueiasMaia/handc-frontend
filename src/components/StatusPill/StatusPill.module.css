@@ -1,0 +1,58 @@
+/* One badge (decision 597 of visual-v2.md): a 24 px pill, a 7 px dot and the text in its state's ink, no border. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-badge-gap);
+  min-height: var(--space-6);
+  padding: 0 var(--space-badge-side);
+  border-radius: var(--radius-pill);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: var(--font-size-badge);
+  font-weight: var(--font-weight-label);
+  line-height: 1.2;
+}
+
+.pillOk {
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.pillWarn {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.pillError {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.pillIdle {
+  background: var(--neutral-bg);
+  color: var(--neutral-ink);
+}
+
+.dotOk {
+  background: var(--accent);
+}
+
+.dotWarn {
+  background: var(--warning-dot);
+}
+
+.dotError {
+  background: var(--danger);
+}
+
+.dotIdle {
+  background: var(--neutral-dot);
+}

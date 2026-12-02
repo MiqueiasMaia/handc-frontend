@@ -1,0 +1,109 @@
+/**
+ * Base reset and typography utilities, built entirely from tokens.css.
+ * design.md, "Typography": the label-above-value pattern's five named
+ * styles. The two numeric ones take tabular figures (no monospace, decision 846 of
+ * proposals/visual-v3.md), so digits line up and do not jitter as they change.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+}
+
+/* Controls take the page's face: a browser gives buttons, inputs and selects its own, which the monospace rules
+   used to hide on identifiers (decision 846). */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.text-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  text-transform: var(--text-transform-label);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--muted);
+}
+
+.text-body {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  color: var(--fg);
+}
+
+.text-value {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-value);
+  color: var(--fg);
+}
+
+.text-metric {
+  font-size: var(--font-size-metric);
+  font-weight: var(--font-weight-metric);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-display {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-canvas {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+/* Native checkboxes and radios take the system's green, never the browser's blue. */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--accent);
+}
+
+/*
+ * The management areas' select (decision 847 of proposals/visual-v3.md): no native arrow, which sat against the
+ * edge and changed between browsers; the system's own chevron 12 px from the edge, and room for it so the text never
+ * runs under it. Execution mode keeps the browser's (decision 858).
+ */
+[data-area='management'] select {
+  appearance: none;
+  padding-right: var(--space-8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2339424f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 16px 16px;
+}
+
+/* Every number in a management table lines up: tabular figures in dates, durations and counts (decision 846). */
+[data-area='management'] table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* On the phone a field's text is 16 px or more, so iOS never zooms into it (decision 855 of visual-v3.md). */
+@media (max-width: 767px) {
+  [data-area='management'] input,
+  [data-area='management'] select,
+  [data-area='management'] textarea {
+    font-size: 16px;
+  }
+}

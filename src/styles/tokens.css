@@ -1,0 +1,219 @@
+/**
+ * Design tokens — the system's visual language, docs/console/visual-reference.md
+ * (decisions 48, 58 and 59). This is the one file allowed to write a raw
+ * colour, radius, shadow, or spacing value (see .stylelintignore); everywhere
+ * else must reference these custom properties instead.
+ */
+:root {
+  /* visual-reference.md, "Tokens" — verbatim (navy and brick, decisions 584 and 585 of proposals/visual-v2.md) */
+  --fg: #131c2b;
+  --muted: #646e7d;
+  --line: #dce0e6;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  /* Action blue: links, focus, selection, the active tab. */
+  --accent: #24508f;
+  /* Study blue: the primary button's fill, the active rail item, the mark. */
+  --primary: #13294b;
+  /* The primary button under the pointer (decision 594). */
+  --primary-hover: #1c365f;
+  /* Brick: the brand only (the login's mark, the rail's active indicator, chart highlights); never text or a state. */
+  --brand: #d64a1e;
+  /* Done is navy with a check: there is no green success. */
+  --success: #13294b;
+  --warning: #8a5a00;
+  /* The warning's dot, beside its text. */
+  --warning-dot: #d9a21b;
+  --danger: #b42318;
+  --neutral: #646e7d;
+  /* A badge's dot on the neutral state; each state's text inside a badge (decision 597). */
+  --neutral-dot: #858e9b;
+  --success-ink: #1c365f;
+  --warning-ink: #5c3d00;
+  --danger-ink: #7a1f14;
+  --neutral-ink: #39424f;
+  /* A disabled button in the management areas: grey, its reason beside it (decision 594). */
+  --disabled-bg: #dce0e6;
+  --disabled-fg: #858e9b;
+
+  /*
+   * Each state's own background (decision 585), and its border at about 30%
+   * of its colour (decision 64); the accent's background for selection.
+   * Disabled is 50% opacity, not a colour.
+   */
+  --success-bg: #eaf0f8;
+  --success-line: rgba(19, 41, 75, 0.3);
+  --warning-bg: #fbf3dc;
+  --warning-line: rgba(138, 90, 0, 0.3);
+  --danger-bg: #fbede9;
+  --danger-line: rgba(180, 35, 24, 0.3);
+  --neutral-bg: #f3f4f6;
+  --neutral-line: rgba(100, 110, 125, 0.3);
+  --accent-bg: #eaf0f8;
+  /* Blue 200: the ring around a segmented control's chosen pill (decision 847 of proposals/visual-v3.md). */
+  --accent-ring: #b7c8e2;
+  /* Blue 100: the soft ring around a filter that is on (decision 847). */
+  --accent-ring-soft: #d6e1f0;
+  --opacity-disabled: 0.5;
+
+  /* visual-reference.md, "Shape and depth" (decisions 427 and 586): rounded surfaces with
+     no border on the --bg background; buttons, badges and chips fully rounded, fields
+     slightly; no shadows except on overlays. */
+  --radius-pill: 9999px;
+  /* A card, a panel. */
+  --radius-surface: 16px;
+  /* A small card: a figure of a summary. */
+  --radius-surface-small: 16px;
+  /* A box inside a card (a form, a notice, a confirmation). */
+  --radius-inset: 12px;
+  /* A dialog. */
+  --radius-dialog: 16px;
+  /* An input, a select, a text area: typing, where a pill button acts. Execution mode's; the management
+     areas' is --radius-field-management (decision 844 of proposals/visual-v3.md). */
+  --radius-field: 10px;
+  --radius-field-management: 8px;
+  /* A small tag. */
+  --radius-tag: 6px;
+  /* The round tile an indicator's icon sits in. */
+  --icon-tile: 36px;
+  --shadow-overlay: 0 8px 24px rgba(19, 28, 43, 0.12);
+  /* The management areas' surfaces: cards, panels and dialogs round at 12 px (decision 861, revising 580's 16). */
+  --radius-surface-management: 12px;
+
+  /* The 4 px spacing scale: --space-N is N x 4 px. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /*
+   * Typography — Source Sans 3 for everything, self-hosted (src/styles/fonts.ts; decisions 65 and 589). No
+   * monospace anywhere (decision 846 of proposals/visual-v3.md): numbers, counters, timers and identifiers take
+   * tabular figures instead, so digits line up and do not jitter. The sizes are execution mode's calibration for a standing
+   * therapist at arm's length (docs/console/design.md, "Visual system"); the
+   * management areas' own sizes follow (decisions 62 and 66).
+   */
+  --font-family-base:
+    'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* The "Biofor Motion" wordmark only, in the Biofor family's typeface
+     (docs/console/proposals/management-scope.md, decision 98). */
+  --font-family-brand: 'Stack Sans Text', var(--font-family-base);
+  --font-weight-brand: 700;
+  --letter-spacing-brand: -0.01em;
+
+  --font-size-label: 12px;
+  --font-weight-label: 600;
+  --letter-spacing-label: 0.06em;
+  /* Labels are upper case in execution mode; the management shell sets none (decision 845). */
+  --text-transform-label: uppercase;
+  /* A table's column header: the one place labels stay upper case in the management areas (decision 845). */
+  --font-size-column-header: 12px;
+  --letter-spacing-column-header: 0.08em;
+
+  --font-size-body: 16px;
+  --font-weight-body: 400;
+
+  --font-size-value: 20px;
+  --font-weight-value: 600;
+
+  --font-size-metric: 32px;
+  --font-weight-metric: 700;
+
+  --font-size-display: 44px;
+  --font-weight-display: 700;
+
+  /* Management areas (visual-reference.md, "Typography" and "Buttons"; decision 590, resized by 844 and 845 of
+     proposals/visual-v3.md): a field's label 13/600 in normal case, body 14, support 13, a card's title 16/600, a
+     page's 24/700. */
+  --font-size-label-management: 13px;
+  --letter-spacing-label-management: normal;
+  --font-size-body-management: 14px;
+  --font-size-support-management: 13px;
+  --font-size-title-management: 16px;
+  --font-size-button-management: 14px;
+  --font-size-page-title: 24px;
+  --font-weight-page-title: 700;
+  --font-size-badge: 13px;
+  /* A badge's own spacing: dot to text, and its sides (decision 597). */
+  --space-badge-gap: 6px;
+  --space-badge-side: 10px;
+  /* An unselected tab's weight (decision 596). */
+  --font-weight-tab: 500;
+  /* Buttons, icon buttons, fields and selects in the management areas: 36 px on the desktop, 30 px small
+     (decision 844, revising 595's 44 px); execution mode keeps 48 px (decision 858). */
+  --control-height-management: 36px;
+  --control-height-small-management: 30px;
+  /* A table's row: 44 px, compact 36 (decision 844; the density switch is decision 849's). */
+  --row-height-management: 44px;
+  --row-height-compact-management: 36px;
+  /* A card's padding, and the space between cards and between sections (decision 844). */
+  --space-card-management: 20px;
+  --space-between-cards-management: 16px;
+  --space-between-sections-management: 24px;
+  /* The management areas' content never runs wider (decision 844). */
+  --content-max-width: 1440px;
+  /* A segmented control: the gap between its outline and its pills, and a pill's least width (decision 847). */
+  --space-segment-inset: 3px;
+  --segment-min-width: 64px;
+
+  /*
+   * The login's dark panel (docs/console/proposals/login.md, decisions 107,
+   * 109 and 111; dark navy and a brick mark, decision 588): its own colour, the one exception to the dark card's --fg,
+   * and the brand's light text on it. The brand's spacing scales as the
+   * figure does, by the panel's width or height, whichever binds; the
+   * institutional strip at the panel's foot scales with it the same way.
+   */
+  --login-panel: #0e1b30;
+  --login-panel-ink: #f3f4f6;
+  --login-panel-muted: rgba(243, 244, 246, 0.72);
+  --login-panel-mark: var(--brand);
+  --login-brand-gap: min(2.9cqw, 2.74cqh);
+  --login-brand-line-gap: min(2.4cqw, 2.26cqh);
+  --login-institutions-gap: min(5cqw, 4.72cqh);
+
+  /*
+   * Deprecated aliases of the 2026-08-31 token names (decision 63). They
+   * resolve to the tokens above, so a stylesheet still on an old name renders
+   * in the current language instead of breaking. New code never uses them.
+   */
+  --text: var(--fg);
+  --text-muted: var(--muted);
+  --text-disabled: var(--muted);
+  --border: var(--line);
+  --surface-muted: var(--bg);
+  --green-900: var(--fg);
+  --green-700: var(--accent);
+  --green-500: var(--accent);
+  --green-300: var(--line);
+  --green-100: var(--accent-bg);
+  --info: var(--neutral);
+  --radius-card: 0;
+  --radius-inner: 0;
+  --radius-btn: 0;
+  --shadow-card: none;
+  --shadow-hover: none;
+}
+
+/* Compacta (decisions 904 and 905 of visual-v3.md): every table's row at 36 px, nothing else smaller. */
+[data-density='compact'] {
+  --row-height-management: var(--row-height-compact-management);
+}
+
+/*
+ * Touch (below 768 px, decision 844): the same components at touch size — buttons and fields 44 px, rows 52 px.
+ */
+@media (max-width: 767px) {
+  :root {
+    --control-height-management: 44px;
+    --control-height-small-management: 44px;
+    --row-height-management: 52px;
+    --row-height-compact-management: 52px;
+  }
+}

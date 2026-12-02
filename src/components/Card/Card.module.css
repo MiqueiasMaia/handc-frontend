@@ -1,0 +1,27 @@
+.card {
+  background: var(--surface);
+  /* 20 px in the management areas (decision 844); execution mode keeps 24. */
+  padding: var(--space-card, var(--space-6));
+  border-radius: var(--radius-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  text-transform: var(--text-transform-label);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--muted);
+  margin: 0;
+}
+
+.action {
+  flex-shrink: 0;
+}

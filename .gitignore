@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+# Local settings: Vite reads .env.local on its own (decision 131).
+.env
+.env.local
+# Participant data and capture files never enter the repository.
+data/
+captures/
+exports/

@@ -1,0 +1,117 @@
+/*
+ * visual-reference.md, "Buttons": pill, semibold; primary, secondary,
+ * ghost and danger. The size is --font-size-button and the height
+ * --control-height: execution mode's 16 px and 48 px unless the management
+ * shell sets its 15 px and 44 px (decisions 66, 590 and 594). Disabled is at
+ * 50% opacity in execution mode; in the management areas it is grey, with
+ * its reason shown under it (decision 594).
+ */
+.button {
+  /* The label centred in the control's height, whatever that is (36 px in the management areas, decision 844). */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height, var(--space-12));
+  padding: var(--button-padding-block, var(--space-3)) var(--space-6);
+  font-size: var(--font-size-button, var(--font-size-body));
+  font-weight: var(--font-weight-value);
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+/*
+ * Primary uses the white surface token for its label colour, not a new
+ * "text-on-accent" token — the reference's token set has no such token, and
+ * --surface is already exactly the white this needs. See ActionButton.tsx.
+ */
+.primary {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.primary:hover {
+  background: var(--primary-hover);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--surface);
+}
+
+/* The management areas (decision 594): a disabled button is grey, whatever its variant, and says why under it. */
+[data-area='management'] .button[aria-disabled='true'] {
+  opacity: 1;
+  background: var(--disabled-bg);
+  border-color: transparent;
+  color: var(--disabled-fg);
+}
+
+/* The button and its reason. Without a reason it lays out as the button alone. */
+.holder {
+  display: contents;
+}
+
+[data-area='management'] .holderWithReason {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+[data-area='management'] .holderWithReason > .reason {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  color: var(--warning);
+  font-size: var(--font-size-label-management);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* With an icon: the icon sits before the label, centred on it. */
+.withIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icon {
+  display: inline-flex;
+}

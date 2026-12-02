@@ -17,6 +17,8 @@ export interface StaffAuth {
   signOut(): Promise<void>;
   /** The current access token, refreshed if it is about to expire; `null` when signed out. */
   getAccessToken(): Promise<string | null>;
+  /** Who is signed in, for the top bar; `null` when signed out. */
+  currentStaff(): Promise<{ readonly name: string } | null>;
   /** Calls `callback` when the session ends without the user asking (the account was removed). Returns a stop function. */
   onSessionEnded(callback: () => void): () => void;
 }

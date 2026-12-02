@@ -1,56 +1,65 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AppShell } from './components/AppShell/AppShell';
+import { AppFrame } from './screens/Frame/AppFrame';
+import type { TrailStep } from './screens/Frame/TopBar';
+import { frameViewLabel, type FrameView } from './areas';
 import { CaptureScreen } from './screens/Capture/CaptureScreen';
 import { LoginScreen } from './screens/Login/LoginScreen';
 import { ParticipantsScreen } from './screens/Participants/ParticipantsScreen';
+import { useAreaLanguage } from './screens/Frame/useAreaLanguage';
 import { useRoute } from './support/routerContext';
 import { useServices } from './support/services';
 
 type Session = 'checking' | 'signedOut' | 'signedIn';
 
-/** The signed-in views, chosen by the URL: `/` lists participants, `/capture/:id` runs a capture. */
-function Views() {
-  const { path } = useRoute();
-  const capture = /^\/capture\/([^/]+)$/.exec(path);
-  return capture?.[1] !== undefined ? (
-    <CaptureScreen key={capture[1]} participantId={decodeURIComponent(capture[1])} />
-  ) : (
-    <ParticipantsScreen />
-  );
-}
-
 /** The gate: nothing but the sign-in is shown until the browser holds a session. */
 export function App() {
   const { auth } = useServices();
+  const { path, navigate } = useRoute();
+  const language = useAreaLanguage();
   const [session, setSession] = useState<Session>('checking');
+  const [staffName, setStaffName] = useState('');
+
+  const enter = useCallback(async () => {
+    const staff = await auth.currentStaff();
+    setStaffName(staff?.name ?? '');
+    setSession(staff === null ? 'signedOut' : 'signedIn');
+  }, [auth]);
 
   useEffect(() => {
-    let active = true;
-    void auth
-      .getAccessToken()
-      .then((token) => active && setSession(token === null ? 'signedOut' : 'signedIn'));
-    const stop = auth.onSessionEnded(() => setSession('signedOut'));
-    return () => {
-      active = false;
-      stop();
-    };
-  }, [auth]);
+    void enter();
+    return auth.onSessionEnded(() => setSession('signedOut'));
+  }, [auth, enter]);
 
   const signOut = useCallback(() => {
     void auth.signOut().then(() => setSession('signedOut'));
   }, [auth]);
 
   if (session === 'checking') return null;
-  if (session === 'signedOut') {
-    return (
-      <AppShell>
-        <LoginScreen onSignedIn={() => setSession('signedIn')} />
-      </AppShell>
-    );
-  }
+  if (session === 'signedOut') return <LoginScreen onSignedIn={() => void enter()} />;
+
+  const capture = /^\/capture\/([^/]+)$/.exec(path);
+  const goTo = (view: FrameView) => navigate(view === 'participants' ? '/' : '/');
+  const trail: readonly TrailStep[] =
+    capture?.[1] !== undefined
+      ? [
+          { label: frameViewLabel('participants', language), onGo: () => navigate('/') },
+          frameViewLabel('capture', language),
+        ]
+      : [frameViewLabel('participants', language)];
+
   return (
-    <AppShell onSignOut={signOut}>
-      <Views />
-    </AppShell>
+    <AppFrame
+      area="participants"
+      trail={trail}
+      staffName={staffName}
+      onSelect={goTo}
+      onSignOut={signOut}
+    >
+      {capture?.[1] !== undefined ? (
+        <CaptureScreen key={capture[1]} participantId={decodeURIComponent(capture[1])} />
+      ) : (
+        <ParticipantsScreen />
+      )}
+    </AppFrame>
   );
 }

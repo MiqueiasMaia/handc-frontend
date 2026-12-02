@@ -21,15 +21,15 @@ describe('the gate', () => {
     expect(services.api.listCalls).toHaveLength(0);
   });
 
-  it('needs both fields, and says why the button is off', async () => {
+  it('asks for both fields, and does not call the service without them', async () => {
     const services = fakeServices();
     services.auth.token = null;
     renderWith(services, <App />);
 
-    const button = await screen.findByRole('button', { name: 'Entrar' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Entrar' }));
 
-    expect(button).toHaveAttribute('aria-disabled', 'true');
-    expect(button).toHaveAccessibleDescription('Informe e-mail e senha.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Informe e-mail e senha.');
+    expect(services.auth.signIns).toHaveLength(0);
   });
 
   it.each([
@@ -88,7 +88,9 @@ describe('the gate', () => {
 
     expect(await screen.findByRole('heading', { name: 'Participantes' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
+    expect(screen.getByText('Ana Souza')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Usuário atual: Ana Souza/ }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Sair' }));
 
     expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument();
     expect(services.auth.token).toBeNull();

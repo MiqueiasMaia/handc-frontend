@@ -13,8 +13,8 @@ const type = (label: string, value: string) =>
 
 function fillValidForm() {
   type('Idade', '54');
-  choose('Gênero', 'Masculino');
-  choose('Destreza', 'Destro');
+  fireEvent.click(screen.getByRole('radio', { name: 'Masculino' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Destro' }));
   choose('Escolaridade', 'Ensino médio incompleto');
   choose('Encefalopatia', 'Encefalopatia hepática grau 1');
   choose('Etiologia', 'Alcoolismo');
@@ -99,12 +99,15 @@ describe('registering a participant', () => {
     const services = fakeServices();
     renderWith(services, <ParticipantsScreen />);
     fireEvent.click(await screen.findByRole('button', { name: 'Cadastrar participante' }));
+    await screen.findByRole('dialog');
     return services;
   };
+  const submitButton = () => screen.getByRole('button', { name: 'Cadastrar' });
 
-  it('has no name, document or contact field, by design', async () => {
+  it('opens as a dialog, with no name, document or contact field, by design', async () => {
     await open();
 
+    expect(screen.getByRole('dialog', { name: 'Novo participante' })).toBeInTheDocument();
     expect(
       screen.queryByLabelText(/nome|name|cpf|documento|telefone|contato/i),
     ).not.toBeInTheDocument();
@@ -113,50 +116,57 @@ describe('registering a participant', () => {
     ).toBeInTheDocument();
   });
 
-  it('does not call the server with missing fields, and marks them', async () => {
+  it('keeps the button off and says what is missing, one thing at a time', async () => {
     const services = await open();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent('Confira os campos destacados.');
-    expect(screen.getByLabelText('Idade')).toHaveAttribute('aria-invalid', 'true');
+    expect(submitButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(submitButton()).toHaveAccessibleDescription('Informe a idade, de 0 a 120.');
+    type('Idade', '54');
+    expect(submitButton()).toHaveAccessibleDescription('Escolha o gênero.');
+    fireEvent.click(screen.getByRole('radio', { name: 'Masculino' }));
+    expect(submitButton()).toHaveAccessibleDescription('Escolha a destreza.');
     expect(services.api.registered).toHaveLength(0);
   });
 
-  it.each(['-1', '121', '50.5'])('refuses the age %s', async (age) => {
+  it('does not register when an empty form is submitted anyway', async () => {
+    const services = await open();
+
+    fireEvent.submit(submitButton().closest('form') as HTMLFormElement);
+
+    expect(services.api.registered).toHaveLength(0);
+  });
+
+  it.each(['-1', '121', '50.5', ''])('refuses the age %p, saying so', async (age) => {
     const services = await open();
     fillValidForm();
     type('Idade', age);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }));
-
-    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(submitButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(submitButton()).toHaveAccessibleDescription('Informe a idade, de 0 a 120.');
+    fireEvent.submit(submitButton().closest('form') as HTMLFormElement);
     expect(services.api.registered).toHaveLength(0);
   });
 
   it('sends exactly the baseline once, then shows the new study id and reloads the list', async () => {
     const services = await open();
     fillValidForm();
+    expect(submitButton()).not.toHaveAttribute('aria-disabled');
 
-    fireEvent.submit(
-      screen.getByRole('button', { name: 'Cadastrar' }).closest('form') as HTMLFormElement,
-    );
+    fireEvent.submit(submitButton().closest('form') as HTMLFormElement);
 
     expect(await screen.findByText('Participante HC-0001 cadastrado.')).toBeInTheDocument();
     expect(services.api.registered).toEqual([baseline]);
     expect(Object.keys(services.api.registered[0] ?? {}).sort()).toEqual(
       Object.keys(baseline).sort(),
     );
-    expect(await screen.findByText('HC-0001')).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Novo participante' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('cell', { name: 'HC-0001' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('registers once when the form is submitted twice in the same instant', async () => {
     const services = await open();
     fillValidForm();
-    const form = screen
-      .getByRole('button', { name: 'Cadastrar' })
-      .closest('form') as HTMLFormElement;
+    const form = submitButton().closest('form') as HTMLFormElement;
 
     // Both submits run before React re-renders, so only a lock that does not wait for a render holds.
     act(() => {
@@ -168,19 +178,26 @@ describe('registering a participant', () => {
     expect(services.api.registered).toHaveLength(1);
   });
 
-  it('says nothing was registered when the server cannot be reached', async () => {
+  it('says nothing was registered when the server cannot be reached, and keeps the form', async () => {
     const services = await open();
     fillValidForm();
-    services.api.registerParticipant = () =>
-      Promise.reject(Object.assign(new Error('x'), { status: 0, code: 'network' }));
-    // The real client throws ApiError; the form tells it by `code`.
     const { ApiError } = await import('../../src/client/api/types');
     services.api.registerParticipant = () => Promise.reject(new ApiError(0, 'network'));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    fireEvent.submit(submitButton().closest('form') as HTMLFormElement);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Sem conexão com o servidor. Nada foi cadastrado.',
     );
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('cancels without registering', async () => {
+    const services = await open();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(services.api.registered).toHaveLength(0);
   });
 });

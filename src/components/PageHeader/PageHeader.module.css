@@ -1,0 +1,93 @@
+/* The header of a management page (decision 437): back, title with its status, one line, actions. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  /* A page title (decision 590). */
+  margin: 0;
+  color: var(--fg);
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-body-management);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/*
+ * On the phone (decision 854 of proposals/visual-v3.md): the top bar carries the way back, so this one goes; the
+ * actions take the full width under the title, the primary among them, an icon button keeping its size.
+ */
+@media (max-width: 767px) {
+  .back {
+    display: none;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* "Atualizado às 9:24" and its round ⟳ in a line of their own, above the labelled actions (decision 898). */
+  .actions > [data-freshness] {
+    flex: 1 1 100%;
+  }
+
+  .actions > [data-freshness] button {
+    width: var(--control-height);
+    min-width: var(--control-height);
+  }
+
+  .actions > * {
+    flex: 1 1 0;
+  }
+
+  .actions > * > button {
+    width: 100%;
+  }
+
+  /* A round ⋯ keeps its size: only the labelled actions share the width. */
+  .actions > :has(> button[aria-haspopup='menu']) {
+    flex: 0 0 auto;
+  }
+
+  .actions > * > button[aria-haspopup='menu'] {
+    width: var(--control-height);
+    min-width: var(--control-height);
+  }
+}

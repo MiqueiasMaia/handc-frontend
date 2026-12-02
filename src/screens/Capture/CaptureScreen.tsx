@@ -5,6 +5,7 @@ import type { SensorStatus } from '../../client/leap/SensorPort';
 import { ActionButton } from '../../components/ActionButton/ActionButton';
 import { disabledWhen } from '../../components/ActionButton/disabledWhen';
 import { Card } from '../../components/Card/Card';
+import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { StatusPill } from '../../components/StatusPill/StatusPill';
 import { TextField } from '../../components/TextField/TextField';
 import { captureReducer, DEFAULT_TARGET_FRAMES, IDLE } from '../../domain/captureSession';
@@ -144,25 +145,24 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
           : null;
 
   return (
-    <>
-      <div className={styles.header}>
-        <h1 className={styles.title}>{t('capture.title')}</h1>
-        <ActionButton variant="secondary" label={t('capture.back')} onClick={() => navigate('/')} />
-      </div>
-
-      <Card
-        title={
+    <div className={styles.capture}>
+      <PageHeader
+        title={t('capture.title')}
+        lead={
           participant === 'loading' || participant === null
             ? undefined
             : t('capture.participant', { studyId: participant.studyId })
         }
-        action={
+        status={
           <StatusPill
             tone={SENSOR_TONE[sensorStatus]}
             label={t(`capture.sensor.${sensorStatus}`)}
           />
         }
-      >
+        back={{ label: t('capture.back'), onBack: () => navigate('/') }}
+      />
+
+      <Card>
         {participant === null && (
           <p role="alert" className={styles.problem}>
             {t('capture.participantMissing')}
@@ -256,6 +256,6 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
           </div>
         )}
       </Card>
-    </>
+    </div>
   );
 }

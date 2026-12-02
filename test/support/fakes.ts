@@ -128,6 +128,9 @@ export class FakeAuth implements StaffAuth {
 
   getAccessToken: StaffAuth['getAccessToken'] = () => Promise.resolve(this.token);
 
+  currentStaff: StaffAuth['currentStaff'] = () =>
+    Promise.resolve(this.token === null ? null : { name: 'Ana Souza' });
+
   onSessionEnded: StaffAuth['onSessionEnded'] = (callback) => {
     this.ended = callback;
     return () => {

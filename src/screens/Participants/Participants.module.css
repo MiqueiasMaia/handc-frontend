@@ -1,59 +1,48 @@
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.title {
-  font-size: var(--font-size-page-title);
-  font-weight: var(--font-weight-page-title);
-  color: var(--fg);
-}
-
-.form {
+/*
+ * Participants, in the stroke project's shape: a page header, then one white rounded surface holding the
+ * toolbar, the count and the table. Rounded borderless surfaces, accent only for the primary action.
+ */
+.participants {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-4);
-}
-
-.hint,
-.support {
-  font-size: var(--font-size-support-management);
-  color: var(--muted);
-}
-
-.problem {
-  font-size: var(--font-size-body-management);
-  color: var(--danger);
+  /* 24 px between a page's sections. */
+  gap: var(--space-between-sections-management);
+  width: 100%;
+  min-width: 0;
 }
 
 .notice {
+  margin: 0;
   padding: var(--space-3) var(--space-4);
-  background: var(--accent-bg);
   border-radius: var(--radius-inset);
+  background: var(--accent-bg);
   color: var(--primary);
   font-size: var(--font-size-body-management);
 }
 
-.actions,
-.pager {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}
-
-.stack {
+.main {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-3);
+  min-width: 0;
+  /* A card's 20 px in the management areas. */
+  padding: var(--space-card, var(--space-4));
+  background: var(--surface);
+  border-radius: var(--radius-surface);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.countLine {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-label-management);
 }
 
 .table {
@@ -64,17 +53,138 @@
 
 .table th {
   padding: var(--space-2) var(--space-3);
-  text-align: left;
-  font-size: var(--font-size-column-header);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
   border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--font-size-column-header);
+  font-weight: var(--font-weight-label);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-column-header);
+  white-space: nowrap;
 }
 
 .table td {
-  height: var(--row-height-management);
   padding: 0 var(--space-3);
+  white-space: nowrap;
   border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  vertical-align: middle;
+  /* A row of 44 px; no padding above or below, and the row's controls small: the row's height alone decides. */
+  height: var(--row-height-management);
+  --control-height: var(--control-height-small-management);
+}
+
+/* Only where the pointer hovers: a tap on the phone would leave the row grey. */
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--accent-bg);
+  }
+}
+
+.identifier {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-value);
+}
+
+.actionCell {
+  text-align: right;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-body-management);
+}
+
+.problem {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-body-management);
+}
+
+/* ---- the registration dialog ---- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.formFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--font-size-label-management);
+  font-weight: var(--font-weight-label);
+  text-transform: var(--text-transform-label);
+  letter-spacing: var(--letter-spacing-label);
+}
+
+.labelLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.required {
+  color: var(--muted);
+  font-size: var(--font-size-label-management);
+}
+
+.input {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--font-size-body-management);
+  border-radius: var(--radius-field);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-body-management);
+}
+
+@media (max-width: 700px) {
+  .formFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

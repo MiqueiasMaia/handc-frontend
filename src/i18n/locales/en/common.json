@@ -1,8 +1,7 @@
 {
   "app": {
-    "name": "handC",
-    "signOut": "Sign out",
-    "language": "Language"
+    "title": "handC",
+    "tagline": "Hand movement capture and analysis"
   },
   "login": {
     "title": "Sign in",
@@ -14,7 +13,8 @@
     "offline": "No internet connection.",
     "unavailable": "The sign-in service did not answer. Try again.",
     "notConfigured": "Sign-in is not configured on this installation.",
-    "needCredentials": "Enter e-mail and password."
+    "needCredentials": "Enter e-mail and password.",
+    "hint": "Use the account the administrator created for you."
   },
   "participants": {
     "title": "Participants",
@@ -32,7 +32,11 @@
     "older": "Older",
     "registered": "Participant {{studyId}} registered.",
     "firstPage": "This is already the newest page.",
-    "lastPage": "There are no older pages."
+    "lastPage": "There are no older pages.",
+    "lead": "Register participants and start the capture of each one.",
+    "refresh": "Refresh",
+    "shown_one": "{{count}} participant on this page",
+    "shown_other": "{{count}} participants on this page"
   },
   "register": {
     "title": "New participant",
@@ -52,7 +56,21 @@
     "cancel": "Cancel",
     "invalid": "Check the highlighted fields.",
     "network": "No connection to the server. Nothing was registered.",
-    "error": "Could not register. Try again."
+    "error": "Could not register. Try again.",
+    "required": "(required)",
+    "noneChosen": "None chosen",
+    "summary": "{{count}} of {{total}} fields filled in",
+    "need": {
+      "age": "Enter the age, from 0 to 120.",
+      "gender": "Choose the gender.",
+      "dexterity": "Choose the handedness.",
+      "education": "Choose the education.",
+      "encephalopathy": "Choose the encephalopathy.",
+      "cause": "Choose the cause.",
+      "pastEncephalopathy": "Enter the past encephalopathy.",
+      "child": "Enter the Child-Pugh.",
+      "meld": "Enter the MELD."
+    }
   },
   "capture": {
     "title": "Capture",
@@ -120,5 +138,48 @@
       "4": "Hepatitis + alcoholism",
       "5": "Other"
     }
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "density": {
+    "groupLabel": "Table density",
+    "comfortable": "Comfortable",
+    "compact": "Compact"
+  },
+  "languageToggle": {
+    "groupLabel": "Language"
+  },
+  "rail": {
+    "comingSoon": "Coming soon",
+    "pin": "Pin menu",
+    "whySoon": {
+      "prediction": "Coming soon: it arrives with the study's prediction model"
+    }
+  },
+  "topBar": {
+    "accountMenu": "Account menu",
+    "signedInAs": "Signed in as {{name}}",
+    "signOut": "Sign out"
+  },
+  "dialogSummary": {
+    "nothingYet": "Nothing chosen yet",
+    "discard": "The draft's changes will be lost",
+    "publish": "Protocol v{{version}} · {{mode}}",
+    "withdraw": "{{id}} · withdrawal from the study",
+    "arm": "{{id}} · {{arm}}",
+    "moveTo": "Move to {{when}}",
+    "cancelVisit": "Cancel: {{visit}}",
+    "rename": "{{from}} → {{to}}",
+    "stages_one": "{{count}} stage",
+    "stages_other": "{{count}} stages",
+    "remove": "Remove: {{item}}",
+    "revoke": "Revoke {{label}}",
+    "secret": "Copy {{label}}'s secret before closing"
+  },
+  "command": {
+    "pending": "Sending…",
+    "noResponse": "The console did not respond.",
+    "retry": "Retry"
   }
 }

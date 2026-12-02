@@ -1,0 +1,69 @@
+/* design.md, "IconButton" (decision 295): square, the same target as ActionButton: 48 px, 44 px in the
+   management areas (decision 595). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height, var(--space-12));
+  height: var(--control-height, var(--space-12));
+  padding: 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--radius-pill);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+.ghost {
+  color: var(--accent);
+}
+
+.danger {
+  background: var(--surface);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button:hover {
+  background: var(--bg);
+}
+
+.primary:hover {
+  background: var(--primary-hover);
+}
+
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--accent-bg);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,151 @@
+/* A modal dialog for the management areas (decision 425): the one place with a shadow (visual-reference.md). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 30%);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(520px, 100%);
+  max-height: calc(100vh - var(--space-8));
+  max-height: calc(100dvh - var(--space-8));
+  overflow-y: auto;
+  padding: var(--space-6);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  border-radius: var(--radius-dialog);
+}
+
+.title {
+  margin: 0;
+  color: var(--fg);
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-value);
+}
+
+.description {
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--muted);
+  font-size: var(--font-size-body-management);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* A dialog's actions (decision 870 of proposals/visual-v3.md): one row, wrapping, in every dialog. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  /* At the right: Cancelar, the secondary, the primary last (decision 911 of visual-v3.md). */
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Why the button is disabled reads above it, at every width (decisions 903 and 912 of visual-v3.md). */
+.buttons > :has(> button[aria-describedby]) {
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+
+.summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-support-management);
+}
+
+.handle {
+  display: block;
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  background: var(--line);
+  border-radius: var(--radius-pill);
+}
+
+/* A sheet for a menu or a calendar (decision 872): rendered on the phone only, so bottom-anchored as it is. */
+.sheetBackdrop {
+  /* Above the phone's tab bar (z-index 10), which would hide the sheet's actions. */
+  z-index: 30;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.sheetPanel {
+  width: 100%;
+  max-height: calc(100dvh - var(--space-8));
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-dialog) var(--radius-dialog) 0 0;
+  transition: transform 0.2s ease-out;
+}
+
+.sheetTitle {
+  margin: 0;
+  color: var(--fg);
+  font-weight: var(--font-weight-label);
+  touch-action: none;
+}
+
+/*
+ * On the phone a bottom sheet (decisions 854, 870 and 873): the full width from the bottom, rounded on top only, the
+ * handle and the title as its grip, the actions fixed at the bottom while the content scrolls above them.
+ */
+@media (max-width: 767px) {
+  .backdrop {
+    /* Above the tab bar (z-index 10), which would hide the fixed actions. */
+    z-index: 30;
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .panel {
+    width: 100%;
+    max-height: calc(100dvh - var(--space-8));
+    padding: var(--space-3) var(--space-4) 0;
+    border-radius: var(--radius-dialog) var(--radius-dialog) 0 0;
+    transition: transform 0.2s ease-out;
+  }
+
+  .head {
+    gap: var(--space-2);
+    touch-action: none;
+  }
+
+  .actions {
+    position: sticky;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--space-4));
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .buttons > * {
+    flex: 1 1 0;
+  }
+
+  .buttons > * > button {
+    width: 100%;
+  }
+
+  /* On the phone the reason spans its button's width (903). */
+  .buttons > :has(> button[aria-describedby]) {
+    align-items: stretch;
+  }
+}

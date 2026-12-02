@@ -1,14 +1,9 @@
-.header {
+.capture {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.title {
-  font-size: var(--font-size-page-title);
-  font-weight: var(--font-weight-page-title);
-  color: var(--fg);
+  flex-direction: column;
+  gap: var(--space-between-sections-management);
+  width: 100%;
+  min-width: 0;
 }
 
 .body {

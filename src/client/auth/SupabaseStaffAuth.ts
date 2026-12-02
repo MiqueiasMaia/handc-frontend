@@ -56,6 +56,17 @@ export class SupabaseStaffAuth implements StaffAuth {
     return data.session?.access_token ?? null;
   }
 
+  async currentStaff(): Promise<{ readonly name: string } | null> {
+    const { data } = await this.client.getSession();
+    const user = data.session?.user;
+    if (user === undefined) return null;
+    const given: unknown = user.user_metadata.name;
+    return {
+      name:
+        typeof given === 'string' && given.trim() !== '' ? given.trim() : (user.email ?? user.id),
+    };
+  }
+
   onSessionEnded(callback: () => void): () => void {
     const { data } = this.client.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT' && !this.signingOut) callback();
@@ -73,6 +84,9 @@ export class UnconfiguredStaffAuth implements StaffAuth {
     return Promise.resolve();
   }
   getAccessToken(): Promise<string | null> {
+    return Promise.resolve(null);
+  }
+  currentStaff(): Promise<{ readonly name: string } | null> {
     return Promise.resolve(null);
   }
   onSessionEnded(): () => void {

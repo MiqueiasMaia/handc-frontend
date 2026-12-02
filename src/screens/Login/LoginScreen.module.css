@@ -1,21 +1,225 @@
-.page {
-  display: flex;
-  justify-content: center;
-  padding: var(--space-10) var(--space-4);
+/*
+ * The login, as in the stroke project: the dark navy panel with the brand beside the sign-in form.
+ * The panel's brand scales with the panel, by its width or height, whichever binds (min of cqw and cqh).
+ * The stroke project's photograph and the consortium's marks are its own content and are not used here.
+ */
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 955fr) minmax(360px, 599fr);
+  /* The whole window: the panel's brand scales with the panel, which needs a height to scale against. */
+  height: 100vh;
+  height: 100dvh;
+  background: var(--surface);
 }
 
-.page > * {
-  width: 100%;
-  max-width: 420px;
+.panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--login-panel);
+  container-type: size;
+}
+
+.panelBrand {
+  position: absolute;
+  top: min(6.3cqw, 5.95cqh);
+  left: min(6.5cqw, 6.13cqh);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--login-brand-gap);
+  pointer-events: none;
+}
+
+.panelBrand .brandLine {
+  gap: var(--login-brand-line-gap);
+}
+
+.panelBrand .mark {
+  width: min(5cqw, 4.72cqh);
+  height: min(5cqw, 4.72cqh);
+  color: var(--login-panel-mark);
+}
+
+.panelBrand .wordmark {
+  color: var(--login-panel-ink);
+  font-size: min(5.2cqw, 4.91cqh);
+}
+
+.panelBrand .tagline {
+  color: var(--login-panel-muted);
+  font-size: min(2.35cqw, 2.22cqh);
+}
+
+.brandLine {
+  gap: var(--login-brand-line-gap);
+}
+
+.panelBrand .mark {
+  width: min(5cqw, 4.72cqh);
+  height: min(5cqw, 4.72cqh);
+  color: var(--login-panel-mark);
+}
+
+.panelBrand .wordmark {
+  color: var(--login-panel-ink);
+  font-size: min(5.2cqw, 4.91cqh);
+}
+
+.panelBrand .tagline {
+  color: var(--login-panel-muted);
+  font-size: min(2.35cqw, 2.22cqh);
+}
+
+.brandLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mark {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.wordmark {
+  font-family: var(--font-family-brand);
+  font-weight: var(--font-weight-brand);
+  letter-spacing: var(--letter-spacing-brand);
+  line-height: 1.1;
+}
+
+.tagline {
+  line-height: 1.3;
+}
+
+/* Shown only when the panel is left out . */
+.narrowBrand {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--fg);
+}
+
+.narrowBrand .wordmark {
+  font-size: var(--font-size-value);
+}
+
+.narrowBrand .tagline {
+  color: var(--muted);
+  font-size: var(--font-size-label);
+}
+
+.side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+}
+
+.language {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
 }
 
 .form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-12);
 }
 
-.problem {
+.title {
+  color: var(--fg);
+  font-size: var(--font-size-metric);
+  font-weight: var(--font-weight-value);
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-body);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: var(--text-transform-label);
+}
+
+.input {
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  border-radius: var(--radius-field);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Amber for what to know (no internet, a session ended, how to reset a
+   password); red for a refusal . */
+.message {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--warning-line);
+  background: var(--warning-bg);
+  color: var(--warning);
   font-size: var(--font-size-body-management);
+  border-radius: var(--radius-inset);
+}
+
+.refused {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
   color: var(--danger);
+}
+
+.submit {
+  margin-top: var(--space-2);
+}
+
+.forgot {
+  align-self: flex-start;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 759px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .narrowBrand {
+    display: flex;
+  }
+
+  .language {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .form {
+    padding: var(--space-6);
+  }
 }

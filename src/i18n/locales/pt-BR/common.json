@@ -1,8 +1,7 @@
 {
   "app": {
-    "name": "handC",
-    "signOut": "Sair",
-    "language": "Idioma"
+    "title": "handC",
+    "tagline": "Captura e análise do movimento das mãos"
   },
   "login": {
     "title": "Entrar",
@@ -14,7 +13,8 @@
     "offline": "Sem conexão com a internet.",
     "unavailable": "O serviço de entrada não respondeu. Tente de novo.",
     "notConfigured": "A entrada não está configurada nesta instalação.",
-    "needCredentials": "Informe e-mail e senha."
+    "needCredentials": "Informe e-mail e senha.",
+    "hint": "Use a conta que o administrador criou para você."
   },
   "participants": {
     "title": "Participantes",
@@ -32,7 +32,11 @@
     "older": "Mais antigos",
     "registered": "Participante {{studyId}} cadastrado.",
     "firstPage": "Esta já é a página mais recente.",
-    "lastPage": "Não há páginas mais antigas."
+    "lastPage": "Não há páginas mais antigas.",
+    "lead": "Cadastre os participantes e inicie a captura de cada um.",
+    "refresh": "Atualizar",
+    "shown_one": "{{count}} participante nesta página",
+    "shown_other": "{{count}} participantes nesta página"
   },
   "register": {
     "title": "Novo participante",
@@ -52,7 +56,21 @@
     "cancel": "Cancelar",
     "invalid": "Confira os campos destacados.",
     "network": "Sem conexão com o servidor. Nada foi cadastrado.",
-    "error": "Não foi possível cadastrar. Tente de novo."
+    "error": "Não foi possível cadastrar. Tente de novo.",
+    "required": "(obrigatório)",
+    "noneChosen": "Nenhuma escolhida",
+    "summary": "{{count}} de {{total}} campos preenchidos",
+    "need": {
+      "age": "Informe a idade, de 0 a 120.",
+      "gender": "Escolha o gênero.",
+      "dexterity": "Escolha a destreza.",
+      "education": "Escolha a escolaridade.",
+      "encephalopathy": "Escolha a encefalopatia.",
+      "cause": "Escolha a etiologia.",
+      "pastEncephalopathy": "Informe a encefalopatia pregressa.",
+      "child": "Informe o Child-Pugh.",
+      "meld": "Informe o MELD."
+    }
   },
   "capture": {
     "title": "Captura",
@@ -120,5 +138,48 @@
       "4": "Hepatite + alcoolismo",
       "5": "Outros"
     }
+  },
+  "breadcrumb": {
+    "label": "Trilha de navegação"
+  },
+  "density": {
+    "groupLabel": "Densidade das tabelas",
+    "comfortable": "Confortável",
+    "compact": "Compacta"
+  },
+  "languageToggle": {
+    "groupLabel": "Idioma"
+  },
+  "rail": {
+    "comingSoon": "Em breve",
+    "pin": "Fixar menu",
+    "whySoon": {
+      "prediction": "Em breve: chega com o modelo de predição do estudo"
+    }
+  },
+  "topBar": {
+    "accountMenu": "Menu da conta",
+    "signedInAs": "Usuário atual: {{name}}",
+    "signOut": "Sair"
+  },
+  "dialogSummary": {
+    "nothingYet": "Nada escolhido ainda",
+    "discard": "As alterações do rascunho serão perdidas",
+    "publish": "Protocolo v{{version}} · {{mode}}",
+    "withdraw": "{{id}} · retirada do estudo",
+    "arm": "{{id}} · {{arm}}",
+    "moveTo": "Mover para {{when}}",
+    "cancelVisit": "Cancelar: {{visit}}",
+    "rename": "{{from}} → {{to}}",
+    "stages_one": "{{count}} etapa",
+    "stages_other": "{{count}} etapas",
+    "remove": "Remover: {{item}}",
+    "revoke": "Revogar {{label}}",
+    "secret": "Copie o segredo de {{label}} antes de fechar"
+  },
+  "command": {
+    "pending": "Enviando…",
+    "noResponse": "O console não respondeu.",
+    "retry": "Tentar novamente"
   }
 }

@@ -1,0 +1,70 @@
+/*
+ * The management shell (docs/console/design.md, "Navigation"): the rail and
+ * a content column, fixed to the viewport; each scrolls on its own. Inside
+ * it, the management areas' own type scale replaces execution mode's
+ * (decisions 62, 66 and 590) — execution mode renders outside it and keeps its
+ * 12 px labels, 16 px body and 48 px buttons. Its `data-area="management"`
+ * lets a component tell the two apart (the disabled reason, decision 594).
+ */
+.shell {
+  --font-size-label: var(--font-size-label-management);
+  --letter-spacing-label: var(--letter-spacing-label-management);
+  --font-size-body: var(--font-size-body-management);
+  --font-size-button: var(--font-size-button-management);
+  --control-height: var(--control-height-management);
+  --radius-field: var(--radius-field-management);
+  --space-card: var(--space-card-management);
+  --radius-surface: var(--radius-surface-management);
+  --radius-surface-small: var(--radius-surface-management);
+  --radius-dialog: var(--radius-surface-management);
+  /* A button's vertical padding: its 36 px height decides, not its padding (decision 844). */
+  --button-padding-block: var(--space-1);
+  /* Labels in normal case; only column headers stay upper case (decision 845 of proposals/visual-v3.md). */
+  --text-transform-label: none;
+
+  /* Pinned to the window, not laid out in the page: whatever the page does (a scrollbar
+     of its own, a browser toolbar that changes 100vh), the rail keeps its full height
+     and only the content column scrolls. */
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg);
+  font-size: var(--font-size-body);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  /* Never taller than the shell: on the phone the shell is a column, and without this the column grows to its
+     content's height, the content never overflows, and the shell's overflow: hidden cuts the page off. */
+  min-height: 0;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-8);
+  /* At most --content-max-width of content, centred, on a wide screen (decision 844). */
+  padding-inline: max(var(--space-8), calc((100% - var(--content-max-width)) / 2));
+}
+
+/*
+ * The phone (below 768 px, decisions 854 and 855 of proposals/visual-v3.md): no rail, the content in one column
+ * with the 16 px side gutter, room at the bottom for the tab bar and the home indicator.
+ */
+.shell[data-width='phone'] {
+  flex-direction: column;
+}
+
+.shell[data-width='phone'] .content {
+  padding: var(--space-4) var(--space-4) calc(56px + env(safe-area-inset-bottom) + var(--space-4));
+  /* The notch's sides, a phone held sideways (decision 855). */
+  padding-inline: max(var(--space-4), env(safe-area-inset-left))
+    max(var(--space-4), env(safe-area-inset-right));
+  /* The page never scrolls sideways; a wide table scrolls inside its card (decision 895). */
+  overflow-x: hidden;
+}

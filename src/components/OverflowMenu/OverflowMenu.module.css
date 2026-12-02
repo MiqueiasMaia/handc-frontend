@@ -1,0 +1,104 @@
+/* A ⋯ menu (decision 607 of visual-v2.md): a round icon button and, under it, a floating list of actions. */
+.holder {
+  position: relative;
+  display: inline-flex;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height, var(--space-12));
+  height: var(--control-height, var(--space-12));
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  background: var(--bg);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Placed against the window (its top and right set from the button), so no scrolling container clips it. */
+.menu {
+  position: fixed;
+  margin-top: var(--space-1);
+  z-index: 10;
+  min-width: 220px;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  border-radius: var(--radius-inset);
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-tag);
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--accent-bg);
+  outline: none;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+/* On the phone, inside a bottom sheet (decision 872 of proposals/visual-v3.md): a plain list of 44 px rows. */
+.sheetMenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheetMenu .item {
+  min-height: 44px;
+  padding: var(--space-3) var(--space-2);
+}
+
+/* A menu opened from text, as the signed-in person's name in the top bar (decision 945 of visual-v3.md). */
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-8);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-tag);
+}
+
+.textButton:hover {
+  color: var(--fg);
+}
+
+.textButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

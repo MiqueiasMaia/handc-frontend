@@ -1,0 +1,111 @@
+/* The breadcrumb top bar: as tall as the rail's brand row, so the two 1 px
+   rules meet in one line. */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 var(--space-6);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+  min-width: 0;
+}
+
+.trail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-body-management);
+  color: var(--muted);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.separator {
+  color: var(--line);
+}
+
+/* An earlier step with somewhere to go back to (decision 931 of visual-v3.md). */
+.link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-tag);
+}
+
+.current {
+  color: var(--fg);
+  font-weight: var(--font-weight-label);
+}
+
+/* The signed-in person's name, left of the language toggle (decision 127). */
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* The name that opens the account's menu (decision 945): not clipped, so its menu can drop below it. */
+.account {
+  min-width: 0;
+  font-size: var(--font-size-body-management);
+}
+
+.staff {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-body-management);
+  color: var(--muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The kit attached and the way to change it (kit-chooser.md, decision 372). */
+.kit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--font-size-body-management);
+  color: var(--muted);
+}

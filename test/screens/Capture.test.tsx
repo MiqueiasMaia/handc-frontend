@@ -91,11 +91,20 @@ describe('CaptureScreen', () => {
     expect(services.api.captureCalls).toHaveLength(0);
   });
 
-  it('ignores Space typed in a field', async () => {
+  it('Space in the length field starts the capture: a number field has no use for it', async () => {
     const services = await setup('5');
     connect(services);
 
     fireEvent.keyDown(screen.getByLabelText('Frames por captura'), { code: 'Space' });
+
+    expect(screen.getAllByText('Capturando: 0 de 5').length).toBeGreaterThan(0);
+  });
+
+  it('Space on a focused button is left to the button, so it does not toggle twice', async () => {
+    const services = await setup('5');
+    connect(services);
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Iniciar (Espaço)' }), { code: 'Space' });
 
     expect(screen.queryByText(/Capturando:/)).not.toBeInTheDocument();
   });

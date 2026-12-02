@@ -25,9 +25,15 @@ type Send =
 
 const SENSOR_TONE = { connecting: 'warn', connected: 'ok', disconnected: 'error' } as const;
 
-const isTyping = (target: EventTarget | null): boolean =>
+/**
+ * Whether Space means something else to the focused element: a text field takes it as a
+ * character, a list and a button as a choice. A number field has no use for it, so Space
+ * there starts the capture (right after typing the length is when it is wanted).
+ */
+const spaceBelongsTo = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
-  ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(target.tagName);
+  (['SELECT', 'TEXTAREA', 'BUTTON'].includes(target.tagName) ||
+    (target instanceof HTMLInputElement && target.type !== 'number'));
 
 /**
  * Runs a capture for one participant. Space starts and stops it, as in the legacy app.
@@ -107,7 +113,7 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.code !== 'Space' || isTyping(event.target)) return;
+      if (event.code !== 'Space' || spaceBelongsTo(event.target)) return;
       event.preventDefault();
       toggle();
     };

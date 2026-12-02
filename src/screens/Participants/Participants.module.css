@@ -6,8 +6,8 @@
 }
 
 .title {
-  font-size: var(--font-size-title-management);
-  font-weight: 700;
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
   color: var(--fg);
 }
 

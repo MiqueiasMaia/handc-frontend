@@ -12,11 +12,36 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY?: string;
 }
 
+interface ImportMetaEnv {
+  /** `'true'` selects the real WebSocket client; anything else, the fake. */
+  readonly VITE_USE_REAL_CLIENT?: string;
+  /** The backend's browser endpoint; `/console` on the page's own host by default. */
+  readonly VITE_CONSOLE_URL?: string;
+  /** The Supabase project's URL, for staff sign-in (decision 123). */
+  readonly VITE_SUPABASE_URL?: string;
+  /** The Supabase project's public (publishable, or legacy anon) key; never the secret one. */
+  readonly VITE_SUPABASE_ANON_KEY?: string;
+}
+
+/** The `leapjs` browser bundle is loaded for its effect (it sets a global); it exports nothing. */
+declare module 'leapjs/leap-0.6.4.js';
+
+interface ImportMetaEnv {
+  /** `'true'` selects the real WebSocket client; anything else, the fake. */
+  readonly VITE_USE_REAL_CLIENT?: string;
+  /** The backend's browser endpoint; `/console` on the page's own host by default. */
+  readonly VITE_CONSOLE_URL?: string;
+  /** The Supabase project's URL, for staff sign-in (decision 123). */
+  readonly VITE_SUPABASE_URL?: string;
+  /** The Supabase project's public (publishable, or legacy anon) key; never the secret one. */
+  readonly VITE_SUPABASE_ANON_KEY?: string;
+}
+
 /**
  * `leapjs` ships no types; only what the sensor adapter uses is declared
  * (the frame shape is the app's own, in src/client/leap/leapFrame.ts).
  */
-declare module 'leapjs' {
+declare module 'leapjs/leap-0.6.4.js' {
   /** Structurally the same as `LeapFrame` in src/client/leap/leapFrame.ts (an ambient module cannot import it). */
   type Triple = readonly number[];
   interface Hand {

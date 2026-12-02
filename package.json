@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.0",
-    "@fontsource/stack-sans-text": "^5.3.0",
     "@supabase/auth-js": "^2.117.2",
     "i18next": "^24.2.1",
     "leapjs": "^0.6.4",

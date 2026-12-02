@@ -48,13 +48,10 @@
   font-weight: var(--font-weight-value);
 }
 
-/* The name in the Biofor wordmark's typeface (decision 98); the mark keeps
-   the accent. */
+/* The name beside the mark, in the interface's own typeface, bold. */
 .brandName {
   color: var(--fg);
-  font-family: var(--font-family-brand);
-  font-weight: var(--font-weight-brand);
-  letter-spacing: var(--letter-spacing-brand);
+  font-weight: var(--font-weight-page-title);
 }
 
 .items,

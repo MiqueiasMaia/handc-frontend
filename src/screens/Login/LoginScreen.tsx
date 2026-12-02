@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { ActionButton } from '../../components/ActionButton/ActionButton';
 import { disabledWhen } from '../../components/ActionButton/disabledWhen';
 import { LanguageToggle } from '../../components/LanguageToggle/LanguageToggle';
-import { MotionMark } from '../../components/MotionMark/MotionMark';
+import logoUrl from '../../assets/brand/handc-logo.svg';
+import logoLightUrl from '../../assets/brand/handc-logo-light.svg';
 import { useServices } from '../../support/services';
 import styles from './LoginScreen.module.css';
 
@@ -54,7 +55,7 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
   return (
     <div className={styles.screen}>
       <div className={styles.panel}>
-        <Brand className={styles.panelBrand} />
+        <Brand className={styles.panelBrand} onDark />
       </div>
       <main className={styles.side}>
         <div className={styles.language}>
@@ -119,15 +120,12 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
   );
 }
 
-/** The mark, the name and the tagline, as the brand shows them everywhere. */
-function Brand({ className }: { className: string | undefined }) {
+/** The logo and the tagline, as the brand shows them everywhere; the white logo on the dark panel. */
+function Brand({ className, onDark = false }: { className: string | undefined; onDark?: boolean }) {
   const { t } = useTranslation();
   return (
     <div className={className}>
-      <p className={styles.brandLine}>
-        <MotionMark className={styles.mark} />
-        <span className={styles.wordmark}>{t('app.title')}</span>
-      </p>
+      <img className={styles.logo} src={onDark ? logoLightUrl : logoUrl} alt={t('app.title')} />
       <p className={styles.tagline}>{t('app.tagline')}</p>
     </div>
   );

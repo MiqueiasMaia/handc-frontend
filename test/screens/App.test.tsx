@@ -21,6 +21,33 @@ describe('the gate', () => {
     expect(services.api.listCalls).toHaveLength(0);
   });
 
+  it('shows the handC logo on the sign-in, with its name for assistive technology', async () => {
+    const services = fakeServices();
+    services.auth.token = null;
+    renderWith(services, <App />);
+    await screen.findByRole('heading', { name: 'Entrar' });
+
+    const logos = screen.getAllByRole('img', { name: 'handC' });
+
+    expect(logos.length).toBeGreaterThan(0);
+    for (const logo of logos) expect(logo).toHaveAttribute('src');
+    expect(screen.getAllByText('Captura e análise do movimento das mãos').length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it('shows the handC mark in the rail, as decoration: the name sits beside it', async () => {
+    const services = fakeServices();
+    const view = renderWith(services, <App />);
+    await screen.findByRole('heading', { name: 'Participantes' });
+
+    const mark = view.container.querySelector('nav img');
+
+    expect(mark).not.toBeNull();
+    expect(mark).toHaveAttribute('alt', '');
+    expect(mark).toHaveAttribute('src');
+  });
+
   it('asks for both fields, and does not call the service without them', async () => {
     const services = fakeServices();
     services.auth.token = null;

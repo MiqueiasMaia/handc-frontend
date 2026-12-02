@@ -5,7 +5,7 @@ import { AREAS, NAV_LABEL } from '../../areas';
 import type { AreaId, FrameView } from '../../areas';
 import { DataIcon, ParticipantsIcon, PinIcon, PredictionIcon } from '../../components/icons';
 import type { IconProps } from '../../components/icons';
-import { MotionMark } from '../../components/MotionMark/MotionMark';
+import markUrl from '../../assets/brand/handc-mark.svg';
 import { useAreaLanguage } from './useAreaLanguage';
 import { readRailPinned, writeRailPinned } from './railPin';
 import { useMediaQuery } from '../../support/useMediaQuery';
@@ -94,7 +94,7 @@ export function Rail({ current, onSelect }: RailProps) {
       >
         <div className={styles.brand}>
           <span className={styles.slot}>
-            <MotionMark size={22} />
+            <img src={markUrl} alt="" width={26} height={26} />
           </span>
           <span className={`${styles.label} ${styles.brandName}`}>{t('app.title')}</span>
         </div>

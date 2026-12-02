@@ -1,0 +1,124 @@
+{
+  "app": {
+    "name": "handC",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "E-mail",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "refused": "Wrong e-mail or password.",
+    "offline": "No internet connection.",
+    "unavailable": "The sign-in service did not answer. Try again.",
+    "notConfigured": "Sign-in is not configured on this installation.",
+    "needCredentials": "Enter e-mail and password."
+  },
+  "participants": {
+    "title": "Participants",
+    "add": "Register participant",
+    "studyId": "Identifier",
+    "age": "Age",
+    "encephalopathy": "Encephalopathy",
+    "registeredAt": "Registered",
+    "capture": "Capture",
+    "empty": "No participants registered.",
+    "loading": "Loading…",
+    "loadError": "Could not load the participants.",
+    "retry": "Try again",
+    "newer": "Newer",
+    "older": "Older",
+    "registered": "Participant {{studyId}} registered.",
+    "firstPage": "This is already the newest page.",
+    "lastPage": "There are no older pages."
+  },
+  "register": {
+    "title": "New participant",
+    "hint": "Only the study identifier is kept, never the name.",
+    "age": "Age",
+    "gender": "Gender",
+    "dexterity": "Handedness",
+    "education": "Education",
+    "encephalopathy": "Encephalopathy",
+    "pastEncephalopathy": "Past encephalopathy",
+    "child": "Child-Pugh",
+    "meld": "MELD",
+    "cause": "Cause",
+    "choose": "Select",
+    "submit": "Register",
+    "submitting": "Registering…",
+    "cancel": "Cancel",
+    "invalid": "Check the highlighted fields.",
+    "network": "No connection to the server. Nothing was registered.",
+    "error": "Could not register. Try again."
+  },
+  "capture": {
+    "title": "Capture",
+    "back": "Back to participants",
+    "participant": "Participant {{studyId}}",
+    "participantMissing": "Participant not found.",
+    "target": "Frames per capture",
+    "start": "Start (Space)",
+    "stop": "Stop (Space)",
+    "sensor": {
+      "connecting": "Connecting to the Leap Motion…",
+      "connected": "Leap Motion connected",
+      "disconnected": "Leap Motion disconnected"
+    },
+    "ready": "Place both hands over the sensor and press Space to start.",
+    "needSensor": "Connect the Leap Motion to start.",
+    "capturing": "Capturing: {{count}} of {{target}}",
+    "keepHands": "Keep both hands visible. If one leaves, the capture starts over.",
+    "restarts_one": "Tracking was lost {{count}} time.",
+    "restarts_other": "Tracking was lost {{count}} times.",
+    "finished": "Capture complete: {{count}} frames.",
+    "sending": "Sending…",
+    "sent": "Capture sent and stored.",
+    "alreadySent": "This capture had already been sent.",
+    "failed": "Could not send. The data is still on this screen; try again.",
+    "conflict": "This identifier already holds a different capture.",
+    "retry": "Try again",
+    "again": "New capture",
+    "invalidTarget": "Enter at least 2 frames."
+  },
+  "options": {
+    "gender": {
+      "1": "Male",
+      "2": "Female",
+      "3": "Other"
+    },
+    "dexterity": {
+      "1": "Right-handed",
+      "2": "Left-handed",
+      "3": "Ambidextrous",
+      "4": "Other"
+    },
+    "education": {
+      "1": "Not literate",
+      "2": "Primary incomplete",
+      "3": "Primary complete",
+      "4": "Secondary incomplete",
+      "5": "Secondary complete",
+      "6": "Higher education incomplete",
+      "7": "Higher education complete"
+    },
+    "encephalopathy": {
+      "1": "None",
+      "2": "Minimal hepatic encephalopathy",
+      "3": "Hepatic encephalopathy grade 1",
+      "4": "Hepatic encephalopathy grade 2",
+      "5": "Hepatic encephalopathy grade 3",
+      "6": "Hepatic encephalopathy grade 4",
+      "8": "Not identified"
+    },
+    "cause": {
+      "1": "None",
+      "2": "Hepatitis",
+      "3": "Alcoholism",
+      "4": "Hepatitis + alcoholism",
+      "5": "Other"
+    }
+  }
+}

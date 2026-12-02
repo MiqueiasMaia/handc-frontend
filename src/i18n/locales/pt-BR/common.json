@@ -1,0 +1,124 @@
+{
+  "app": {
+    "name": "handC",
+    "signOut": "Sair",
+    "language": "Idioma"
+  },
+  "login": {
+    "title": "Entrar",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar",
+    "submitting": "Entrando…",
+    "refused": "E-mail ou senha incorretos.",
+    "offline": "Sem conexão com a internet.",
+    "unavailable": "O serviço de entrada não respondeu. Tente de novo.",
+    "notConfigured": "A entrada não está configurada nesta instalação.",
+    "needCredentials": "Informe e-mail e senha."
+  },
+  "participants": {
+    "title": "Participantes",
+    "add": "Cadastrar participante",
+    "studyId": "Identificador",
+    "age": "Idade",
+    "encephalopathy": "Encefalopatia",
+    "registeredAt": "Cadastro",
+    "capture": "Capturar",
+    "empty": "Nenhum participante cadastrado.",
+    "loading": "Carregando…",
+    "loadError": "Não foi possível carregar os participantes.",
+    "retry": "Tentar de novo",
+    "newer": "Mais recentes",
+    "older": "Mais antigos",
+    "registered": "Participante {{studyId}} cadastrado.",
+    "firstPage": "Esta já é a página mais recente.",
+    "lastPage": "Não há páginas mais antigas."
+  },
+  "register": {
+    "title": "Novo participante",
+    "hint": "O sistema guarda só o identificador do estudo, nunca o nome.",
+    "age": "Idade",
+    "gender": "Gênero",
+    "dexterity": "Destreza",
+    "education": "Escolaridade",
+    "encephalopathy": "Encefalopatia",
+    "pastEncephalopathy": "Encefalopatia pregressa",
+    "child": "Child-Pugh",
+    "meld": "MELD",
+    "cause": "Etiologia",
+    "choose": "Selecione",
+    "submit": "Cadastrar",
+    "submitting": "Cadastrando…",
+    "cancel": "Cancelar",
+    "invalid": "Confira os campos destacados.",
+    "network": "Sem conexão com o servidor. Nada foi cadastrado.",
+    "error": "Não foi possível cadastrar. Tente de novo."
+  },
+  "capture": {
+    "title": "Captura",
+    "back": "Voltar aos participantes",
+    "participant": "Participante {{studyId}}",
+    "participantMissing": "Participante não encontrado.",
+    "target": "Frames por captura",
+    "start": "Iniciar (Espaço)",
+    "stop": "Parar (Espaço)",
+    "sensor": {
+      "connecting": "Conectando ao Leap Motion…",
+      "connected": "Leap Motion conectado",
+      "disconnected": "Leap Motion desconectado"
+    },
+    "ready": "Posicione as duas mãos sobre o sensor e pressione Espaço para iniciar.",
+    "needSensor": "Conecte o Leap Motion para iniciar.",
+    "capturing": "Capturando: {{count}} de {{target}}",
+    "keepHands": "Mantenha as duas mãos visíveis. Se uma sair, a captura recomeça.",
+    "restarts_one": "O rastreamento foi perdido {{count}} vez.",
+    "restarts_other": "O rastreamento foi perdido {{count}} vezes.",
+    "finished": "Captura concluída: {{count}} frames.",
+    "sending": "Enviando…",
+    "sent": "Captura enviada e gravada.",
+    "alreadySent": "Esta captura já tinha sido enviada.",
+    "failed": "Não foi possível enviar. Os dados continuam nesta tela; tente de novo.",
+    "conflict": "Este identificador já guarda outra captura.",
+    "retry": "Tentar de novo",
+    "again": "Nova captura",
+    "invalidTarget": "Informe pelo menos 2 frames."
+  },
+  "options": {
+    "gender": {
+      "1": "Masculino",
+      "2": "Feminino",
+      "3": "Outro"
+    },
+    "dexterity": {
+      "1": "Destro",
+      "2": "Canhoto",
+      "3": "Ambidestro",
+      "4": "Outro"
+    },
+    "education": {
+      "1": "Não alfabetizado",
+      "2": "Ensino fundamental incompleto",
+      "3": "Ensino fundamental completo",
+      "4": "Ensino médio incompleto",
+      "5": "Ensino médio completo",
+      "6": "Ensino superior incompleto",
+      "7": "Ensino superior completo"
+    },
+    "encephalopathy": {
+      "1": "Sem presença",
+      "2": "Encefalopatia hepática mínima",
+      "3": "Encefalopatia hepática grau 1",
+      "4": "Encefalopatia hepática grau 2",
+      "5": "Encefalopatia hepática grau 3",
+      "6": "Encefalopatia hepática grau 4",
+      "8": "Não identificada"
+    },
+    "cause": {
+      "1": "Sem presença",
+      "2": "Hepatite",
+      "3": "Alcoolismo",
+      "4": "Hepatite + alcoolismo",
+      "5": "Outros"
+    }
+  }
+}

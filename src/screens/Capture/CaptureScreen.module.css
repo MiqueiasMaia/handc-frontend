@@ -1,0 +1,52 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-title-management);
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.message {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-value);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  width: 100%;
+  height: var(--space-2);
+  accent-color: var(--primary);
+}
+
+.support {
+  font-size: var(--font-size-support-management);
+  color: var(--muted);
+}
+
+.warning {
+  font-size: var(--font-size-body-management);
+  color: var(--warning);
+}
+
+.problem {
+  font-size: var(--font-size-body-management);
+  color: var(--danger);
+}

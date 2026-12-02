@@ -13,6 +13,14 @@ export class HttpHandcApi implements HandcApi {
   registerParticipant: HandcApi['registerParticipant'] = (baseline) =>
     this.send<Participant>('POST', '/participants', baseline).then((r) => r.body);
 
+  listParticipants: HandcApi['listParticipants'] = async ({ limit, offset }) =>
+    (
+      await this.send<{ participants: Participant[] }>(
+        'GET',
+        `/participants?limit=${limit}&offset=${offset}`,
+      )
+    ).body.participants;
+
   getParticipant: HandcApi['getParticipant'] = async (id) => {
     try {
       return (await this.send<Participant>('GET', `/participants/${encodeURIComponent(id)}`)).body;

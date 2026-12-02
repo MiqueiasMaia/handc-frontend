@@ -5,6 +5,8 @@ import type { Frame } from '../../domain/Frame';
 export interface HandcApi {
   registerParticipant(baseline: Baseline): Promise<Participant>;
   getParticipant(id: string): Promise<Participant | null>;
+  /** A page of participants, the most recently registered first. */
+  listParticipants(page: { limit: number; offset: number }): Promise<readonly Participant[]>;
   /** Sends a capture under a client-chosen id; sending it again is safe. */
   recordCapture(input: {
     captureId: string;

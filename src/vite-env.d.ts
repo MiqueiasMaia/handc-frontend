@@ -45,3 +45,10 @@ declare module 'leapjs' {
   };
   export default Leap;
 }
+
+interface ImportMetaEnv {
+  /** The Supabase project's address (public). */
+  readonly VITE_SUPABASE_URL?: string;
+  /** The Supabase project's public key (publishable or legacy anon). Never a secret key. */
+  readonly VITE_SUPABASE_ANON_KEY?: string;
+}

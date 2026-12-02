@@ -21,3 +21,15 @@ The user asked for the complete rewrite, in the stroke project's architectural a
 - The run length is a parameter (`start` carries the target); 600 is only the default.
 - Values are copied from the sensor, never altered: the legacy app pushed the timestamp onto the Leap's own arrays.
 - Nothing is sent from the state machine; the screen sends a finished capture with `PUT /captures/:id` and retries safely.
+
+## Screens (taken on the user's instruction, 2026-12-02)
+
+| #   | Decision                                                                                                                                                                                                                                                         |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F5  | The URL holds the view (`/` participants, `/capture/:id`); a small router, no library. Nothing but the sign-in shows until the browser holds a Supabase session.                                                                                                 |
+| F6  | The sign-in uses `@supabase/auth-js` with the project's **public** key only (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`); no secret key is ever read. Development uses the stroke project's project (backend D15).                                            |
+| F7  | A finished capture gets its id once; "try again" resends the same id, so a retry cannot store it twice. Frames stay on screen until the backend confirms them.                                                                                                   |
+| F8  | Forms use `noValidate` (messages are ours, translated, not the browser's) and lock a submit with a ref, not state: two submits in one tick must not register two participants. A `submit` button's `onClick` stays a no-op; the form's `onSubmit` does the work. |
+| F9  | The registration form has no name, document or contact field (backend D3); it says so on screen.                                                                                                                                                                 |
+
+Open: the screens were tested with fakes and jsdom. Nothing has been run against a real Leap Motion or a real Supabase project yet.

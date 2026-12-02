@@ -1,0 +1,21 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-10) var(--space-4);
+}
+
+.page > * {
+  width: 100%;
+  max-width: 420px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.problem {
+  font-size: var(--font-size-body-management);
+  color: var(--danger);
+}

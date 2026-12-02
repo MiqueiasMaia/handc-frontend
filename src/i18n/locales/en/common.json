@@ -36,7 +36,8 @@
     "lead": "Register participants and start the capture of each one.",
     "refresh": "Refresh",
     "shown_one": "{{count}} participant on this page",
-    "shown_other": "{{count}} participants on this page"
+    "shown_other": "{{count}} participants on this page",
+    "open": "Open"
   },
   "register": {
     "title": "New participant",
@@ -74,7 +75,7 @@
   },
   "capture": {
     "title": "Capture",
-    "back": "Back to participants",
+    "back": "Back to participant",
     "participant": "Participant {{studyId}}",
     "participantMissing": "Participant not found.",
     "target": "Frames per capture",
@@ -181,5 +182,77 @@
     "pending": "Sending…",
     "noResponse": "The console did not respond.",
     "retry": "Retry"
+  },
+  "series": {
+    "side": {
+      "right": "Right hand",
+      "left": "Left hand"
+    },
+    "kind": {
+      "thumbDirection": "Thumb (direction)",
+      "indexDirection": "Index (direction)",
+      "middleDirection": "Middle (direction)",
+      "ringDirection": "Ring (direction)",
+      "pinkyDirection": "Pinky (direction)",
+      "palmDirection": "Palm (direction)",
+      "palmPosition": "Palm (position)",
+      "palmVelocity": "Palm (velocity)"
+    },
+    "unit": {
+      "unit-vector": "unit vector",
+      "mm": "mm",
+      "mm/s": "mm/s"
+    }
+  },
+  "participant": {
+    "back": "Back to participants",
+    "newCapture": "New capture",
+    "clinical": "Clinical data",
+    "captures": "Captures",
+    "noCaptures": "No captures yet.",
+    "started": "Started",
+    "frames": "Frames",
+    "analyze": "Analyse",
+    "notFound": "Participant not found.",
+    "loadError": "Could not load the participant.",
+    "capturesError": "Could not load the captures.",
+    "retry": "Try again",
+    "registeredAt": "Registered",
+    "lead": "Study identifier; the name is never kept."
+  },
+  "analysis": {
+    "title": "Capture analysis",
+    "lead": "Participant {{studyId}} · {{date}} · {{frames}} frames",
+    "back": "Back to participant",
+    "loading": "Loading the analysis…",
+    "loadError": "Could not load the analysis.",
+    "notFound": "Capture not found.",
+    "retry": "Try again",
+    "window": "Analysis window",
+    "skipStart": "Leave out at the start (frames)",
+    "skipEnd": "Leave out at the end (frames)",
+    "apply": "Apply window",
+    "applying": "Applying…",
+    "using": "Analysing frames {{from}} to {{to}} of {{total}}.",
+    "invalidWindow": "The window leaves no frame to analyse. The start must be at least 1 and the end at least 0.",
+    "summary": "Summary by series",
+    "series": "Series",
+    "median": "Median",
+    "mean": "Mean",
+    "max": "Maximum",
+    "unit": "Unit",
+    "summaryNote": "Each series' variation between frames (DAB) over the window. The median is the figure the study uses.",
+    "dabHeading": "Variation between frames (DAB)",
+    "dispersionHeading": "Dispersion (x and y)",
+    "frame": "Frame",
+    "dabAxis": "Distance between frames",
+    "x": "x",
+    "y": "y",
+    "chart": {
+      "rightFingers": "Right hand fingers",
+      "leftFingers": "Left hand fingers",
+      "palmVelocity": "Palm velocity",
+      "palms": "Palm direction and position"
+    }
   }
 }

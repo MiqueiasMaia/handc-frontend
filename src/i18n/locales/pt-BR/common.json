@@ -36,7 +36,8 @@
     "lead": "Cadastre os participantes e inicie a captura de cada um.",
     "refresh": "Atualizar",
     "shown_one": "{{count}} participante nesta página",
-    "shown_other": "{{count}} participantes nesta página"
+    "shown_other": "{{count}} participantes nesta página",
+    "open": "Abrir"
   },
   "register": {
     "title": "Novo participante",
@@ -74,7 +75,7 @@
   },
   "capture": {
     "title": "Captura",
-    "back": "Voltar aos participantes",
+    "back": "Voltar ao participante",
     "participant": "Participante {{studyId}}",
     "participantMissing": "Participante não encontrado.",
     "target": "Frames por captura",
@@ -181,5 +182,77 @@
     "pending": "Enviando…",
     "noResponse": "O console não respondeu.",
     "retry": "Tentar novamente"
+  },
+  "series": {
+    "side": {
+      "right": "Mão direita",
+      "left": "Mão esquerda"
+    },
+    "kind": {
+      "thumbDirection": "Polegar (direção)",
+      "indexDirection": "Indicador (direção)",
+      "middleDirection": "Médio (direção)",
+      "ringDirection": "Anelar (direção)",
+      "pinkyDirection": "Mínimo (direção)",
+      "palmDirection": "Palma (direção)",
+      "palmPosition": "Palma (posição)",
+      "palmVelocity": "Palma (velocidade)"
+    },
+    "unit": {
+      "unit-vector": "vetor unitário",
+      "mm": "mm",
+      "mm/s": "mm/s"
+    }
+  },
+  "participant": {
+    "back": "Voltar aos participantes",
+    "newCapture": "Nova captura",
+    "clinical": "Dados clínicos",
+    "captures": "Capturas",
+    "noCaptures": "Nenhuma captura ainda.",
+    "started": "Início",
+    "frames": "Frames",
+    "analyze": "Analisar",
+    "notFound": "Participante não encontrado.",
+    "loadError": "Não foi possível carregar o participante.",
+    "capturesError": "Não foi possível carregar as capturas.",
+    "retry": "Tentar de novo",
+    "registeredAt": "Cadastro",
+    "lead": "Identificador do estudo; o nome nunca é guardado."
+  },
+  "analysis": {
+    "title": "Análise da captura",
+    "lead": "Participante {{studyId}} · {{date}} · {{frames}} frames",
+    "back": "Voltar ao participante",
+    "loading": "Carregando a análise…",
+    "loadError": "Não foi possível carregar a análise.",
+    "notFound": "Captura não encontrada.",
+    "retry": "Tentar de novo",
+    "window": "Janela de análise",
+    "skipStart": "Descartar no início (frames)",
+    "skipEnd": "Descartar no fim (frames)",
+    "apply": "Aplicar janela",
+    "applying": "Aplicando…",
+    "using": "Analisando os frames {{from}} a {{to}} de {{total}}.",
+    "invalidWindow": "A janela não deixa nenhum frame para analisar. O início deve ser de pelo menos 1 e o fim de pelo menos 0.",
+    "summary": "Resumo por série",
+    "series": "Série",
+    "median": "Mediana",
+    "mean": "Média",
+    "max": "Máximo",
+    "unit": "Unidade",
+    "summaryNote": "A variação entre frames (DAB) de cada série na janela. A mediana é o valor que o estudo usa.",
+    "dabHeading": "Variação entre frames (DAB)",
+    "dispersionHeading": "Dispersão (x e y)",
+    "frame": "Frame",
+    "dabAxis": "Distância entre frames",
+    "x": "x",
+    "y": "y",
+    "chart": {
+      "rightFingers": "Dedos da mão direita",
+      "leftFingers": "Dedos da mão esquerda",
+      "palmVelocity": "Velocidade das palmas",
+      "palms": "Direção e posição das palmas"
+    }
   }
 }

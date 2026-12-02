@@ -9,6 +9,8 @@ import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { StatusPill } from '../../components/StatusPill/StatusPill';
 import { TextField } from '../../components/TextField/TextField';
 import { captureReducer, DEFAULT_TARGET_FRAMES, IDLE } from '../../domain/captureSession';
+import { useCrumb } from '../../support/crumbContext';
+import { paths } from '../../support/paths';
 import { useRoute } from '../../support/routerContext';
 import { useServices } from '../../support/services';
 import styles from './CaptureScreen.module.css';
@@ -54,6 +56,7 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
   const [targetText, setTargetText] = useState(String(DEFAULT_TARGET_FRAMES));
   const [send, setSend] = useState<Send>({ status: 'none' });
   const captureId = useRef<string | null>(null);
+  useCrumb(participant === 'loading' || participant === null ? null : participant.studyId);
 
   const target = Number(targetText);
   const targetValid = targetText.trim() !== '' && Number.isInteger(target) && target >= 2;
@@ -159,7 +162,10 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
             label={t(`capture.sensor.${sensorStatus}`)}
           />
         }
-        back={{ label: t('capture.back'), onBack: () => navigate('/') }}
+        back={{
+          label: t('capture.back'),
+          onBack: () => navigate(paths.participant(participantId)),
+        }}
       />
 
       <Card>

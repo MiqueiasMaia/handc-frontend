@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { frameViewLabel } from './areas';
+import { AnalysisScreen } from './screens/Analysis/AnalysisScreen';
+import { CaptureScreen } from './screens/Capture/CaptureScreen';
 import { AppFrame } from './screens/Frame/AppFrame';
 import type { TrailStep } from './screens/Frame/TopBar';
-import { frameViewLabel, type FrameView } from './areas';
-import { CaptureScreen } from './screens/Capture/CaptureScreen';
-import { LoginScreen } from './screens/Login/LoginScreen';
-import { ParticipantsScreen } from './screens/Participants/ParticipantsScreen';
 import { useAreaLanguage } from './screens/Frame/useAreaLanguage';
+import { LoginScreen } from './screens/Login/LoginScreen';
+import { ParticipantScreen } from './screens/Participant/ParticipantScreen';
+import { ParticipantsScreen } from './screens/Participants/ParticipantsScreen';
+import { CrumbContext } from './support/crumbContext';
+import { paths, routeOf } from './support/paths';
 import { useRoute } from './support/routerContext';
 import { useServices } from './support/services';
 
@@ -18,6 +22,7 @@ export function App() {
   const language = useAreaLanguage();
   const [session, setSession] = useState<Session>('checking');
   const [staffName, setStaffName] = useState('');
+  const [crumb, setCrumb] = useState<string | null>(null);
 
   const enter = useCallback(async () => {
     const staff = await auth.currentStaff();
@@ -34,32 +39,56 @@ export function App() {
     void auth.signOut().then(() => setSession('signedOut'));
   }, [auth]);
 
+  const route = useMemo(() => routeOf(path), [path]);
+
   if (session === 'checking') return null;
   if (session === 'signedOut') return <LoginScreen onSignedIn={() => void enter()} />;
 
-  const capture = /^\/capture\/([^/]+)$/.exec(path);
-  const goTo = (view: FrameView) => navigate(view === 'participants' ? '/' : '/');
+  // The rail's only built area is Participants.
+  const goTo = () => navigate(paths.participants());
+  const list: TrailStep = {
+    label: frameViewLabel('participants', language),
+    onGo: () => navigate(paths.participants()),
+  };
+  const who = (participantId: string): TrailStep => ({
+    label: crumb ?? '…',
+    onGo: () => navigate(paths.participant(participantId)),
+  });
   const trail: readonly TrailStep[] =
-    capture?.[1] !== undefined
-      ? [
-          { label: frameViewLabel('participants', language), onGo: () => navigate('/') },
-          frameViewLabel('capture', language),
-        ]
-      : [frameViewLabel('participants', language)];
+    route.view === 'participants'
+      ? [frameViewLabel('participants', language)]
+      : route.view === 'participant'
+        ? [list, crumb ?? '…']
+        : [
+            list,
+            who(route.participantId),
+            frameViewLabel(route.view === 'capture' ? 'capture' : 'analysis', language),
+          ];
 
   return (
-    <AppFrame
-      area="participants"
-      trail={trail}
-      staffName={staffName}
-      onSelect={goTo}
-      onSignOut={signOut}
-    >
-      {capture?.[1] !== undefined ? (
-        <CaptureScreen key={capture[1]} participantId={decodeURIComponent(capture[1])} />
-      ) : (
-        <ParticipantsScreen />
-      )}
-    </AppFrame>
+    <CrumbContext.Provider value={setCrumb}>
+      <AppFrame
+        area="participants"
+        trail={trail}
+        staffName={staffName}
+        onSelect={goTo}
+        onSignOut={signOut}
+      >
+        {route.view === 'participants' && <ParticipantsScreen />}
+        {route.view === 'participant' && (
+          <ParticipantScreen key={route.participantId} participantId={route.participantId} />
+        )}
+        {route.view === 'capture' && (
+          <CaptureScreen key={route.participantId} participantId={route.participantId} />
+        )}
+        {route.view === 'analysis' && (
+          <AnalysisScreen
+            key={route.captureId}
+            participantId={route.participantId}
+            captureId={route.captureId}
+          />
+        )}
+      </AppFrame>
+    </CrumbContext.Provider>
   );
 }

@@ -1,6 +1,12 @@
 import { captureBody } from './captureBody';
 import type { HandcApi } from './HandcApi';
-import { ApiError, type CaptureRecord, type Participant } from './types';
+import {
+  ApiError,
+  type CaptureAnalysis,
+  type CaptureListItem,
+  type CaptureRecord,
+  type Participant,
+} from './types';
 
 /** Talks to the backend under `/api` (the dev server and the production proxy both forward it). */
 export class HttpHandcApi implements HandcApi {
@@ -20,6 +26,27 @@ export class HttpHandcApi implements HandcApi {
         `/participants?limit=${limit}&offset=${offset}`,
       )
     ).body.participants;
+
+  listCaptures: HandcApi['listCaptures'] = async (participantId) =>
+    (
+      await this.send<{ captures: CaptureListItem[] }>(
+        'GET',
+        `/participants/${encodeURIComponent(participantId)}/captures`,
+      )
+    ).body.captures;
+
+  analyzeCapture: HandcApi['analyzeCapture'] = async (captureId, window = {}) => {
+    const query = new URLSearchParams();
+    if (window.skipStart !== undefined) query.set('skipStart', String(window.skipStart));
+    if (window.skipEnd !== undefined) query.set('skipEnd', String(window.skipEnd));
+    const text = query.toString();
+    return (
+      await this.send<CaptureAnalysis>(
+        'GET',
+        `/captures/${encodeURIComponent(captureId)}/analysis${text === '' ? '' : `?${text}`}`,
+      )
+    ).body;
+  };
 
   getParticipant: HandcApi['getParticipant'] = async (id) => {
     try {

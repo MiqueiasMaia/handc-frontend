@@ -6,6 +6,7 @@ import { disabledWhen } from '../../components/ActionButton/disabledWhen';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { PlusIcon, RefreshIcon } from '../../components/icons';
+import { paths } from '../../support/paths';
 import { useRoute } from '../../support/routerContext';
 import { useServices } from '../../support/services';
 import { RegisterDialog } from './RegisterDialog';
@@ -115,7 +116,15 @@ export function ParticipantsScreen() {
               <tbody>
                 {load.items.map((p) => (
                   <tr key={p.id}>
-                    <td className={styles.identifier}>{p.studyId}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={styles.open}
+                        onClick={() => navigate(paths.participant(p.id))}
+                      >
+                        {p.studyId}
+                      </button>
+                    </td>
                     <td>{p.baseline.age}</td>
                     <td>{t(`options.encephalopathy.${p.baseline.encephalopathy}`)}</td>
                     <td>{date.format(new Date(p.registeredAt))}</td>
@@ -124,7 +133,7 @@ export function ParticipantsScreen() {
                         variant="secondary"
                         label={t('participants.capture')}
                         ariaLabel={`${t('participants.capture')}: ${p.studyId}`}
-                        onClick={() => navigate(`/capture/${encodeURIComponent(p.id)}`)}
+                        onClick={() => navigate(paths.capture(p.id))}
                       />
                     </td>
                   </tr>

@@ -217,3 +217,14 @@
     --row-height-compact-management: 52px;
   }
 }
+
+/* handC: the categorical colours of the charts (analysis). Each holds at least 3:1 on --surface; every series also has
+   its own dash pattern, so colour is never the only way to tell two lines apart. */
+:root {
+  --chart-1: #0072b2;
+  --chart-2: #c84b00;
+  --chart-3: #00805c;
+  --chart-4: #7b3fa0;
+  --chart-5: #9a6a00;
+  --chart-6: #4a4f57;
+}

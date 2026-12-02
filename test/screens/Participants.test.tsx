@@ -55,7 +55,17 @@ describe('ParticipantsScreen', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Capturar: HC-0001' }));
 
-    expect(window.location.pathname).toBe('/capture/p-1');
+    expect(window.location.pathname).toBe('/participants/p-1/capture');
+  });
+
+  it('opens the participant’s page from the identifier', async () => {
+    const services = fakeServices();
+    services.api.participants = [participant(1)];
+    renderWith(services, <ParticipantsScreen />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'HC-0001' }));
+
+    expect(window.location.pathname).toBe('/participants/p-1');
   });
 
   it('shows a load failure and tries again', async () => {

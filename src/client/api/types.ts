@@ -1,3 +1,5 @@
+import type { SeriesCode } from '../../domain/series';
+
 /** The clinical baseline, as the backend takes it. There is no name (decision D3). */
 export interface Baseline {
   readonly age: number;
@@ -26,6 +28,34 @@ export interface CaptureRecord {
   readonly participantId: string;
   readonly frameCount: number;
   readonly framesSha256: string;
+}
+
+/** One of a participant's captures, as the list shows it. */
+export interface CaptureListItem {
+  readonly id: string;
+  readonly startedAt: string;
+  readonly frameCount: number;
+  readonly recordedAt: string;
+}
+
+/** What one series comes to: its dispersion (x, y of every frame) and its DAB over the kept frames. */
+export interface SeriesAnalysis {
+  readonly x: readonly number[];
+  readonly y: readonly number[];
+  /** The DAB of the kept frames, from `window.skipStart` onwards. */
+  readonly dab: readonly number[];
+  readonly summary: { readonly median: number; readonly mean: number; readonly max: number };
+}
+
+/** A capture analysed over a window. */
+export interface CaptureAnalysis {
+  readonly id: string;
+  readonly participantId: string;
+  readonly startedAt: string;
+  readonly frameCount: number;
+  readonly window: { readonly skipStart: number; readonly skipEnd: number };
+  readonly timesUs: readonly number[];
+  readonly series: Readonly<Record<SeriesCode, SeriesAnalysis>>;
 }
 
 /** The backend refused or could not be reached; `code` is the backend's error code, or `network`. */

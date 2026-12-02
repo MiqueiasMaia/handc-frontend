@@ -1,5 +1,13 @@
 import type { HandcApi } from '../../src/client/api/HandcApi';
-import { ApiError, type Baseline, type Participant } from '../../src/client/api/types';
+import {
+  ApiError,
+  type Baseline,
+  type CaptureAnalysis,
+  type CaptureListItem,
+  type Participant,
+  type SeriesAnalysis,
+} from '../../src/client/api/types';
+import { SERIES_CODES, type SeriesCode } from '../../src/domain/series';
 import type { SignInResult, StaffAuth } from '../../src/client/auth/StaffAuth';
 import type { Sensor, SensorStatus } from '../../src/client/leap/SensorPort';
 import type { TrackedFrame } from '../../src/domain/captureSession';
@@ -57,6 +65,37 @@ export interface CaptureCall {
   frames: readonly Frame[];
 }
 
+/**
+ * An analysis the tests can read by eye: series number i (in the catalog order) has the DAB `(i + 1) / 2` in every
+ * kept frame, so its median, mean and maximum are all `(i + 1) / 2`, and its dispersion is x = frame + i, y = 2 * frame.
+ */
+export function analysisOf(
+  captureId: string,
+  frameCount: number,
+  window: { skipStart: number; skipEnd: number },
+): CaptureAnalysis {
+  const kept = frameCount - window.skipStart - window.skipEnd;
+  const series = {} as Record<SeriesCode, SeriesAnalysis>;
+  SERIES_CODES.forEach((code, i) => {
+    const value = (i + 1) / 2;
+    series[code] = {
+      x: Array.from({ length: frameCount }, (_, frame) => frame + i),
+      y: Array.from({ length: frameCount }, (_, frame) => 2 * frame),
+      dab: Array.from({ length: kept }, () => value),
+      summary: { median: value, mean: value, max: value },
+    };
+  });
+  return {
+    id: captureId,
+    participantId: 'p-1',
+    startedAt: '2026-12-02T10:00:00.000Z',
+    frameCount,
+    window,
+    timesUs: Array.from({ length: frameCount }, (_, frame) => 1_000_000 + frame * 10_000),
+    series,
+  };
+}
+
 /** An in-memory backend; each behaviour can be changed by the test. */
 export class FakeApi implements HandcApi {
   participants: Participant[] = [];
@@ -64,6 +103,15 @@ export class FakeApi implements HandcApi {
   listCalls: { limit: number; offset: number }[] = [];
   captureCalls: CaptureCall[] = [];
   listError = false;
+  /** The captures of each participant, as the list returns them. */
+  captures: Record<string, CaptureListItem[]> = {};
+  /** The frame count of each capture the analysis knows; any other capture is unknown (404). */
+  frameCounts: Record<string, number> = {};
+  analysisCalls: {
+    captureId: string;
+    window: { skipStart?: number; skipEnd?: number } | undefined;
+  }[] = [];
+  analysisError: ApiError | null = null;
   /** Called for each recordCapture; throw to simulate a failure. */
   onRecord: (call: CaptureCall) => { alreadyRecorded: boolean } = () => ({
     alreadyRecorded: false,
@@ -83,6 +131,25 @@ export class FakeApi implements HandcApi {
     this.listCalls.push(page);
     if (this.listError) return Promise.reject(new ApiError(0, 'network'));
     return Promise.resolve(this.participants.slice(page.offset, page.offset + page.limit));
+  };
+
+  listCaptures: HandcApi['listCaptures'] = (participantId) =>
+    Promise.resolve(this.captures[participantId] ?? []);
+
+  analyzeCapture: HandcApi['analyzeCapture'] = (captureId, window) => {
+    this.analysisCalls.push({ captureId, window });
+    if (this.analysisError !== null) return Promise.reject(this.analysisError);
+    const frames = this.frameCounts[captureId];
+    if (frames === undefined) return Promise.reject(new ApiError(404, 'capture-not-found'));
+    const edge = Math.floor(frames / 12);
+    const used = {
+      skipStart: window?.skipStart ?? Math.max(1, edge),
+      skipEnd: window?.skipEnd ?? edge,
+    };
+    if (used.skipStart < 1 || used.skipEnd < 0 || used.skipStart + used.skipEnd >= frames) {
+      return Promise.reject(new ApiError(400, 'invalid-dab-window'));
+    }
+    return Promise.resolve(analysisOf(captureId, frames, used));
   };
 
   recordCapture: HandcApi['recordCapture'] = (input) => {

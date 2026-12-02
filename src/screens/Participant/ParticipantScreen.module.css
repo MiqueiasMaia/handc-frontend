@@ -1,0 +1,81 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-sections-management);
+  width: 100%;
+  min-width: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--font-size-label-management);
+  font-weight: var(--font-weight-label);
+}
+
+.value {
+  margin: 0;
+  color: var(--fg);
+  font-size: var(--font-size-body-management);
+}
+
+.support {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-body-management);
+}
+
+.problem {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--font-size-body-management);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-management);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--font-size-column-header);
+  font-weight: var(--font-weight-label);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-column-header);
+}
+
+.table td {
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  height: var(--row-height-management);
+  --control-height: var(--control-height-small-management);
+}
+
+.actionCell {
+  text-align: right;
+}

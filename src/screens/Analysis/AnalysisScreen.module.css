@@ -1,0 +1,68 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-sections-management);
+  width: 100%;
+  min-width: 0;
+}
+
+.window {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.support {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--font-size-body-management);
+}
+
+.problem {
+  margin: 0 0 var(--space-3);
+  color: var(--danger);
+  font-size: var(--font-size-body-management);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-management);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--font-size-column-header);
+  font-weight: var(--font-weight-label);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-column-header);
+}
+
+.table td {
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  height: var(--row-height-management);
+}
+
+.table .number {
+  text-align: right;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: var(--space-6);
+}

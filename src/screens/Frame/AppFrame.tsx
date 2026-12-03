@@ -4,6 +4,7 @@ import { readDensity, writeDensity, type Density } from '../../support/density';
 import { usePhone } from '../../support/widths';
 import styles from '../../App.module.css';
 import { Rail } from './Rail';
+import { PhoneTopBar } from './PhoneTopBar';
 import { TopBar, type TrailStep } from './TopBar';
 
 /** Props for {@link AppFrame}. */
@@ -12,6 +13,8 @@ export interface AppFrameProps {
   area: AreaId;
   /** Where the person is, outermost first. */
   trail: readonly TrailStep[];
+  /** Where back goes on the phone, named; absent on the list (the phone's home). */
+  back?: { label: string; onBack: () => void };
   staffName: string;
   onSelect: (view: FrameView) => void;
   onSignOut: () => void;
@@ -24,10 +27,18 @@ export interface AppFrameProps {
  * density, which is the computer's alone (the phone keeps its touch rows).
  *
  * @remarks
- * The phone's own frame (tab bar, no rail) is not built yet: below 768 px the rail is left out
- * and the content takes the width.
+ * Below 768 px the rail and the top bar give way to the phone's own bar (`PhoneTopBar`): the mark and the account
+ * menu on the list, the way back on every other screen. There is no tab bar: handC has one area.
  */
-export function AppFrame({ area, trail, staffName, onSelect, onSignOut, children }: AppFrameProps) {
+export function AppFrame({
+  area,
+  trail,
+  back,
+  staffName,
+  onSelect,
+  onSignOut,
+  children,
+}: AppFrameProps) {
   const phone = usePhone();
   const [density, setDensity] = useState<Density>(readDensity);
   const chooseDensity = (next: Density) => {
@@ -43,12 +54,18 @@ export function AppFrame({ area, trail, staffName, onSelect, onSignOut, children
     >
       {!phone && <Rail current={area} onSelect={onSelect} />}
       <div className={styles.column}>
-        <TopBar
-          trail={trail}
-          staffName={staffName}
-          account={{ onSignOut }}
-          density={{ value: density, onChange: chooseDensity }}
-        />
+        {phone ? (
+          <PhoneTopBar
+            {...(back === undefined ? { home: { name: staffName, onSignOut } } : { back })}
+          />
+        ) : (
+          <TopBar
+            trail={trail}
+            staffName={staffName}
+            account={{ onSignOut }}
+            density={{ value: density, onChange: chooseDensity }}
+          />
+        )}
         <main className={styles.content}>{children}</main>
       </div>
     </div>

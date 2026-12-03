@@ -1,0 +1,71 @@
+/*
+ * The phone's frame, below 768 px, in the stroke project's shape: on the list a bar with the mark, the name and the
+ * person's initials (the account menu); on every other screen only the way back, named after where it leads. There is
+ * no tab bar: handC has one area. env(safe-area-inset-*) keeps clear of the notch and the home indicator.
+ */
+.homeBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + var(--space-3)) var(--space-4) 0;
+}
+
+.backRow {
+  display: flex;
+  align-items: center;
+  padding: env(safe-area-inset-top) var(--space-4) 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--primary);
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-page-title);
+}
+
+.mark {
+  display: block;
+  width: var(--space-8);
+  height: var(--space-8);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-12);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-label);
+  cursor: pointer;
+}
+
+.initials {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--surface);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-label);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

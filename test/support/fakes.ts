@@ -5,6 +5,7 @@ import {
   type CaptureAnalysis,
   type CaptureListItem,
   type Participant,
+  type ParticipantQuery,
   type SeriesAnalysis,
 } from '../../src/client/api/types';
 import { SERIES_CODES, type SeriesCode } from '../../src/domain/series';
@@ -100,7 +101,7 @@ export function analysisOf(
 export class FakeApi implements HandcApi {
   participants: Participant[] = [];
   registered: Baseline[] = [];
-  listCalls: { limit: number; offset: number }[] = [];
+  listCalls: ParticipantQuery[] = [];
   captureCalls: CaptureCall[] = [];
   listError = false;
   /** The captures of each participant, as the list returns them. */
@@ -127,10 +128,27 @@ export class FakeApi implements HandcApi {
   getParticipant: HandcApi['getParticipant'] = (id) =>
     Promise.resolve(this.participants.find((p) => p.id === id) ?? null);
 
-  listParticipants: HandcApi['listParticipants'] = (page) => {
-    this.listCalls.push(page);
+  /** Searches, filters, counts and pages as the backend does (D23, D24). */
+  listParticipants: HandcApi['listParticipants'] = (query) => {
+    this.listCalls.push(query);
     if (this.listError) return Promise.reject(new ApiError(0, 'network'));
-    return Promise.resolve(this.participants.slice(page.offset, page.offset + page.limit));
+    const matching = this.participants.filter(
+      (p) => query.q === undefined || p.studyId.toLowerCase().includes(query.q.toLowerCase()),
+    );
+    const counts: Record<number, number> = Object.fromEntries(
+      [1, 2, 3, 4, 5, 6, 8].map((code) => [code, 0]),
+    );
+    for (const p of matching)
+      counts[p.baseline.encephalopathy] = (counts[p.baseline.encephalopathy] ?? 0) + 1;
+    const chosen = matching.filter(
+      (p) =>
+        query.encephalopathy === undefined || p.baseline.encephalopathy === query.encephalopathy,
+    );
+    return Promise.resolve({
+      participants: chosen.slice(query.offset, query.offset + query.limit),
+      total: chosen.length,
+      counts,
+    });
   };
 
   listCaptures: HandcApi['listCaptures'] = (participantId) =>

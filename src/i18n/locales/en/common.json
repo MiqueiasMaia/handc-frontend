@@ -35,9 +35,16 @@
     "lastPage": "There are no older pages.",
     "lead": "Register participants and start the capture of each one.",
     "refresh": "Refresh",
-    "shown_one": "{{count}} participant on this page",
-    "shown_other": "{{count}} participants on this page",
-    "open": "Open"
+    "open": "Open",
+    "search": "Search by identifier",
+    "filterLabel": "Filter by encephalopathy",
+    "all": "All",
+    "range": "{{from}}–{{to}} of {{total}}",
+    "noMatch": "No participant matches the search.",
+    "clear": "Clear filters",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "captureOnComputer": "Captures are made on the computer with the Leap Motion."
   },
   "register": {
     "title": "New participant",
@@ -100,7 +107,8 @@
     "conflict": "This identifier already holds a different capture.",
     "retry": "Try again",
     "again": "New capture",
-    "invalidTarget": "Enter at least 2 frames."
+    "invalidTarget": "Enter at least 2 frames.",
+    "onComputer": "A capture needs the Leap Motion plugged into a computer. Open handC on the computer to capture."
   },
   "options": {
     "gender": {
@@ -254,5 +262,8 @@
       "palmVelocity": "Palm velocity",
       "palms": "Palm direction and position"
     }
+  },
+  "frame": {
+    "backTo": "Back to {{label}}"
   }
 }

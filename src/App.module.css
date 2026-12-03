@@ -53,15 +53,15 @@
 }
 
 /*
- * The phone (below 768 px, decisions 854 and 855 of proposals/visual-v3.md): no rail, the content in one column
- * with the 16 px side gutter, room at the bottom for the tab bar and the home indicator.
+ * The phone (below 768 px): no rail, the content in one column with the 16 px side gutter, room at the bottom for
+ * the home indicator. (The stroke project also keeps room for a tab bar; handC has none.)
  */
 .shell[data-width='phone'] {
   flex-direction: column;
 }
 
 .shell[data-width='phone'] .content {
-  padding: var(--space-4) var(--space-4) calc(56px + env(safe-area-inset-bottom) + var(--space-4));
+  padding: var(--space-4) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-6));
   /* The notch's sides, a phone held sideways (decision 855). */
   padding-inline: max(var(--space-4), env(safe-area-inset-left))
     max(var(--space-4), env(safe-area-inset-right));

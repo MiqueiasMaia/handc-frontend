@@ -30,6 +30,25 @@ export interface CaptureRecord {
   readonly framesSha256: string;
 }
 
+/** A page of participants, with what a list screen needs around it. */
+export interface ParticipantPage {
+  readonly participants: readonly Participant[];
+  /** How many participants the query matches, whatever the page. */
+  readonly total: number;
+  /** For every encephalopathy class, how many participants the search alone matches (what its chip would give). */
+  readonly counts: Readonly<Record<number, number>>;
+}
+
+/** What narrows and pages the participants list. */
+export interface ParticipantQuery {
+  readonly limit: number;
+  readonly offset: number;
+  /** Part of the study identifier. */
+  readonly q?: string;
+  /** Only this encephalopathy class. */
+  readonly encephalopathy?: number;
+}
+
 /** One of a participant's captures, as the list shows it. */
 export interface CaptureListItem {
   readonly id: string;

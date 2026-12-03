@@ -6,6 +6,7 @@ import {
   type CaptureListItem,
   type CaptureRecord,
   type Participant,
+  type ParticipantPage,
 } from './types';
 
 /** Talks to the backend under `/api` (the dev server and the production proxy both forward it). */
@@ -19,13 +20,16 @@ export class HttpHandcApi implements HandcApi {
   registerParticipant: HandcApi['registerParticipant'] = (baseline) =>
     this.send<Participant>('POST', '/participants', baseline).then((r) => r.body);
 
-  listParticipants: HandcApi['listParticipants'] = async ({ limit, offset }) =>
-    (
-      await this.send<{ participants: Participant[] }>(
-        'GET',
-        `/participants?limit=${limit}&offset=${offset}`,
-      )
-    ).body.participants;
+  listParticipants: HandcApi['listParticipants'] = async (query) => {
+    const params = new URLSearchParams({
+      limit: String(query.limit),
+      offset: String(query.offset),
+    });
+    if (query.q !== undefined && query.q.trim() !== '') params.set('q', query.q.trim());
+    if (query.encephalopathy !== undefined)
+      params.set('encephalopathy', String(query.encephalopathy));
+    return (await this.send<ParticipantPage>('GET', `/participants?${params.toString()}`)).body;
+  };
 
   listCaptures: HandcApi['listCaptures'] = async (participantId) =>
     (

@@ -65,11 +65,26 @@ export function App() {
             frameViewLabel(route.view === 'capture' ? 'capture' : 'analysis', language),
           ];
 
+  // On the phone the way back is the bar itself, named after where it leads.
+  const back =
+    route.view === 'participants'
+      ? undefined
+      : route.view === 'participant'
+        ? {
+            label: frameViewLabel('participants', language),
+            onBack: () => navigate(paths.participants()),
+          }
+        : {
+            label: crumb ?? frameViewLabel('participants', language),
+            onBack: () => navigate(paths.participant(route.participantId)),
+          };
+
   return (
     <CrumbContext.Provider value={setCrumb}>
       <AppFrame
         area="participants"
         trail={trail}
+        back={back}
         staffName={staffName}
         onSelect={goTo}
         onSignOut={signOut}

@@ -13,6 +13,7 @@ import { useCrumb } from '../../support/crumbContext';
 import { paths } from '../../support/paths';
 import { useRoute } from '../../support/routerContext';
 import { useServices } from '../../support/services';
+import { usePhone } from '../../support/widths';
 import styles from './CaptureScreen.module.css';
 
 /** Props for {@link CaptureScreen}. */
@@ -46,7 +47,7 @@ const spaceBelongsTo = (target: EventTarget | null): boolean =>
  *   after a lost answer can never store the capture twice (the backend's `PUT` is idempotent).
  * - The frames stay on screen until the backend has confirmed them.
  */
-export function CaptureScreen({ participantId }: CaptureScreenProps) {
+function CaptureRunner({ participantId }: CaptureScreenProps) {
   const { t } = useTranslation();
   const { api, sensor, newId, now } = useServices();
   const { navigate } = useRoute();
@@ -261,6 +262,49 @@ export function CaptureScreen({ participantId }: CaptureScreenProps) {
             )}
           </div>
         )}
+      </Card>
+    </div>
+  );
+}
+
+/**
+ * The capture screen. On the phone it is only a notice: a capture needs the Leap Motion plugged into a computer, so
+ * the sensor is not even listened to there.
+ */
+export function CaptureScreen(props: CaptureScreenProps) {
+  return usePhone() ? <PhoneCaptureNotice {...props} /> : <CaptureRunner {...props} />;
+}
+
+/** The phone's stand-in for the capture. It still names the participant, so the way back is named after where it leads. */
+function PhoneCaptureNotice({ participantId }: CaptureScreenProps) {
+  const { t } = useTranslation();
+  const { api } = useServices();
+  const { navigate } = useRoute();
+  const [studyId, setStudyId] = useState<string | null>(null);
+  useCrumb(studyId);
+  useEffect(() => {
+    let active = true;
+    api.getParticipant(participantId).then(
+      (p) => active && setStudyId(p?.studyId ?? null),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [api, participantId]);
+  return (
+    <div className={styles.capture}>
+      <PageHeader
+        title={t('capture.title')}
+        back={{
+          label: t('capture.back'),
+          onBack: () => navigate(paths.participant(participantId)),
+        }}
+      />
+      <Card>
+        <p role="status" className={styles.message}>
+          {t('capture.onComputer')}
+        </p>
       </Card>
     </div>
   );

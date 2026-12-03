@@ -35,9 +35,16 @@
     "lastPage": "Não há páginas mais antigas.",
     "lead": "Cadastre os participantes e inicie a captura de cada um.",
     "refresh": "Atualizar",
-    "shown_one": "{{count}} participante nesta página",
-    "shown_other": "{{count}} participantes nesta página",
-    "open": "Abrir"
+    "open": "Abrir",
+    "search": "Buscar por identificador",
+    "filterLabel": "Filtrar por encefalopatia",
+    "all": "Todos",
+    "range": "{{from}}–{{to}} de {{total}}",
+    "noMatch": "Nenhum participante corresponde à busca.",
+    "clear": "Limpar filtros",
+    "years_one": "{{count}} ano",
+    "years_other": "{{count}} anos",
+    "captureOnComputer": "A captura é feita no computador com o Leap Motion."
   },
   "register": {
     "title": "Novo participante",
@@ -100,7 +107,8 @@
     "conflict": "Este identificador já guarda outra captura.",
     "retry": "Tentar de novo",
     "again": "Nova captura",
-    "invalidTarget": "Informe pelo menos 2 frames."
+    "invalidTarget": "Informe pelo menos 2 frames.",
+    "onComputer": "A captura exige o Leap Motion ligado a um computador. Abra o handC no computador para capturar."
   },
   "options": {
     "gender": {
@@ -254,5 +262,8 @@
       "palmVelocity": "Velocidade das palmas",
       "palms": "Direção e posição das palmas"
     }
+  },
+  "frame": {
+    "backTo": "Voltar para {{label}}"
   }
 }

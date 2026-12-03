@@ -63,6 +63,11 @@
 
 .charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
   gap: var(--space-6);
+}
+
+/* A wide table scrolls inside its card; the page never scrolls sideways. */
+.scroll {
+  overflow-x: auto;
 }

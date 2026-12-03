@@ -4,6 +4,8 @@ import type {
   CaptureListItem,
   CaptureRecord,
   Participant,
+  ParticipantPage,
+  ParticipantQuery,
 } from './types';
 import type { Frame } from '../../domain/Frame';
 
@@ -11,8 +13,8 @@ import type { Frame } from '../../domain/Frame';
 export interface HandcApi {
   registerParticipant(baseline: Baseline): Promise<Participant>;
   getParticipant(id: string): Promise<Participant | null>;
-  /** A page of participants, the most recently registered first. */
-  listParticipants(page: { limit: number; offset: number }): Promise<readonly Participant[]>;
+  /** A page of participants, the most recently registered first, narrowed by a search and a class. */
+  listParticipants(query: ParticipantQuery): Promise<ParticipantPage>;
   /** A participant's captures, the most recently started first. */
   listCaptures(participantId: string): Promise<readonly CaptureListItem[]>;
   /**

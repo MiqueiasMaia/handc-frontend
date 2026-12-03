@@ -9,6 +9,7 @@ import { useCrumb } from '../../support/crumbContext';
 import { paths } from '../../support/paths';
 import { useRoute } from '../../support/routerContext';
 import { useServices } from '../../support/services';
+import { usePhone } from '../../support/widths';
 import styles from './ParticipantScreen.module.css';
 
 /** Props for {@link ParticipantScreen}. */
@@ -26,6 +27,7 @@ export function ParticipantScreen({ participantId }: ParticipantScreenProps) {
   const { t, i18n } = useTranslation();
   const { api } = useServices();
   const { navigate } = useRoute();
+  const phone = usePhone();
   const [participant, setParticipant] = useState<Loaded<Participant | null>>({ status: 'loading' });
   const [captures, setCaptures] = useState<Loaded<readonly CaptureListItem[]>>({
     status: 'loading',
@@ -83,14 +85,18 @@ export function ParticipantScreen({ participantId }: ParticipantScreenProps) {
         lead={found === null ? undefined : t('participant.lead')}
         back={{ label: t('participant.back'), onBack: () => navigate(paths.participants()) }}
         actions={
-          <ActionButton
-            variant="primary"
-            icon={<PlusIcon />}
-            label={t('participant.newCapture')}
-            onClick={() => navigate(paths.capture(participantId))}
-          />
+          phone ? undefined : (
+            <ActionButton
+              variant="primary"
+              icon={<PlusIcon />}
+              label={t('participant.newCapture')}
+              onClick={() => navigate(paths.capture(participantId))}
+            />
+          )
         }
       />
+
+      {phone && <p className={styles.support}>{t('participants.captureOnComputer')}</p>}
 
       {participant.status === 'error' && (
         <Card>
@@ -137,31 +143,33 @@ export function ParticipantScreen({ participantId }: ParticipantScreenProps) {
           <p className={styles.support}>{t('participant.noCaptures')}</p>
         )}
         {captures.status === 'ready' && captures.value.length > 0 && (
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>{t('participant.started')}</th>
-                <th>{t('participant.frames')}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {captures.value.map((c) => (
-                <tr key={c.id}>
-                  <td>{dateTime.format(new Date(c.startedAt))}</td>
-                  <td>{c.frameCount}</td>
-                  <td className={styles.actionCell}>
-                    <ActionButton
-                      variant="secondary"
-                      label={t('participant.analyze')}
-                      ariaLabel={`${t('participant.analyze')}: ${dateTime.format(new Date(c.startedAt))}`}
-                      onClick={() => navigate(paths.analysis(participantId, c.id))}
-                    />
-                  </td>
+          <div className={styles.scroll}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>{t('participant.started')}</th>
+                  <th>{t('participant.frames')}</th>
+                  <th />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {captures.value.map((c) => (
+                  <tr key={c.id}>
+                    <td>{dateTime.format(new Date(c.startedAt))}</td>
+                    <td>{c.frameCount}</td>
+                    <td className={styles.actionCell}>
+                      <ActionButton
+                        variant="secondary"
+                        label={t('participant.analyze')}
+                        ariaLabel={`${t('participant.analyze')}: ${dateTime.format(new Date(c.startedAt))}`}
+                        onClick={() => navigate(paths.analysis(participantId, c.id))}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </Card>
     </div>

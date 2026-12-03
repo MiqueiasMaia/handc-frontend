@@ -79,3 +79,8 @@
 .actionCell {
   text-align: right;
 }
+
+/* A wide table scrolls inside its card; the page never scrolls sideways. */
+.scroll {
+  overflow-x: auto;
+}

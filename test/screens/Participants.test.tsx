@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { PAGE_SIZE, ParticipantsScreen } from '../../src/screens/Participants/ParticipantsScreen';
+import type { Participant } from '../../src/client/api/types';
 import { baseline, participant } from '../support/fakes';
 import { fakeServices, renderWith } from '../support/render';
 
@@ -104,6 +105,225 @@ describe('ParticipantsScreen', () => {
   });
 });
 
+/** `count` participants, newest first (HC-0001 the oldest), each with the class `classOf(n)`. */
+function many(count: number, classOf: (n: number) => number = () => 3): Participant[] {
+  return Array.from({ length: count }, (_, i) => {
+    const n = count - i;
+    return { ...participant(n), baseline: { ...baseline, encephalopathy: classOf(n) as 3 } };
+  });
+}
+const search = (value: string) =>
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar por identificador' }), {
+    target: { value },
+  });
+const rowsOf = () => screen.queryAllByRole('row').slice(1);
+const chip = (name: RegExp | string) => screen.getByRole('button', { name });
+
+describe('searching', () => {
+  it('asks for the typed identifier once typing pauses, from the first page, and shows what matches', async () => {
+    const services = fakeServices();
+    services.api.participants = many(5);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–5 de 5');
+
+    search('0002');
+
+    expect(await screen.findByText('1–1 de 1')).toBeInTheDocument();
+    expect(rowsOf()).toHaveLength(1);
+    expect(services.api.listCalls.at(-1)).toEqual({ limit: PAGE_SIZE, offset: 0, q: '0002' });
+  });
+
+  it('waits for typing to pause: nothing is asked between keys, and one question follows the last', async () => {
+    const services = fakeServices();
+    services.api.participants = many(5);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–5 de 5');
+    const before = services.api.listCalls.length;
+    const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    search('H');
+    await act(() => pause(100)); // well under the delay: nothing is asked yet
+    expect(services.api.listCalls).toHaveLength(before);
+    search('HC-00');
+    await act(() => pause(100));
+    expect(services.api.listCalls).toHaveLength(before);
+    search('HC-0003');
+    await screen.findByText('1–1 de 1');
+
+    expect(services.api.listCalls.slice(before).map((c) => c.q)).toEqual(['HC-0003']);
+  });
+
+  it('shows only the answer to the latest question, even when an older one arrives last', async () => {
+    const services = fakeServices();
+    services.api.participants = many(5);
+    const pending: {
+      resolve: (page: Awaited<ReturnType<typeof services.api.listParticipants>>) => void;
+      q?: string;
+    }[] = [];
+    const real = services.api.listParticipants.bind(services.api);
+    services.api.listParticipants = (query) =>
+      query.q === undefined
+        ? real(query)
+        : new Promise((resolve) => pending.push({ resolve, q: query.q }));
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–5 de 5');
+
+    search('0001');
+    await waitFor(() => expect(pending).toHaveLength(1));
+    search('0002');
+    await waitFor(() => expect(pending).toHaveLength(2));
+    const [older, newer] = pending;
+    const answer = (q: string) => ({
+      participants: services.api.participants.filter((p) => p.studyId.includes(q)),
+      total: 1,
+      counts: { 1: 0, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0, 8: 0 },
+    });
+    act(() => {
+      newer?.resolve(answer('0002'));
+      older?.resolve(answer('0001')); // arrives last, and is stale
+    });
+
+    expect(await screen.findByRole('button', { name: 'HC-0002' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'HC-0001' })).not.toBeInTheDocument();
+  });
+
+  it('says nothing matches, and clears the search with one button', async () => {
+    const services = fakeServices();
+    services.api.participants = many(3);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–3 de 3');
+
+    search('zzz');
+    expect(await screen.findByText('Nenhum participante corresponde à busca.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+
+    expect(await screen.findByText('1–3 de 3')).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Buscar por identificador' })).toHaveValue('');
+  });
+});
+
+describe('the class chips', () => {
+  const mixed = () => many(6, (n) => (n <= 2 ? 1 : n === 3 ? 4 : 3));
+
+  it('say how many participants each class has, show only classes that have any, and start on "Todos"', async () => {
+    const services = fakeServices();
+    services.api.participants = mixed();
+    renderWith(services, <ParticipantsScreen />);
+
+    expect(await chipFor('Todos')).toHaveTextContent('6');
+    expect(chip(/^Sem presença/)).toHaveTextContent('2');
+    expect(chip(/^Encefalopatia hepática grau 1/)).toHaveTextContent('3');
+    expect(chip(/^Encefalopatia hepática grau 2/)).toHaveTextContent('1');
+    expect(screen.queryByRole('button', { name: /grau 3/ })).not.toBeInTheDocument(); // nobody: no chip
+    expect(chip(/^Todos/)).toHaveAttribute('aria-pressed', 'true');
+
+    async function chipFor(name: string) {
+      return screen.findByRole('button', { name: new RegExp(`^${name}`) });
+    }
+  });
+
+  it('filter the list by their class, from the first page, and keep the other chips’ counts', async () => {
+    const services = fakeServices();
+    services.api.participants = mixed();
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–6 de 6');
+
+    fireEvent.click(chip(/^Sem presença/));
+
+    expect(await screen.findByText('1–2 de 2')).toBeInTheDocument();
+    expect(services.api.listCalls.at(-1)).toEqual({
+      limit: PAGE_SIZE,
+      offset: 0,
+      encephalopathy: 1,
+    });
+    expect(chip(/^Sem presença/)).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(/^Encefalopatia hepática grau 1/)).toHaveTextContent('3');
+    fireEvent.click(chip(/^Todos/));
+    expect(await screen.findByText('1–6 de 6')).toBeInTheDocument();
+  });
+
+  it('follow the search: each chip counts what the search leaves, and a chosen one stays even at zero', async () => {
+    const services = fakeServices();
+    services.api.participants = mixed();
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–6 de 6');
+    fireEvent.click(chip(/^Sem presença/));
+    await screen.findByText('1–2 de 2');
+
+    search('0005'); // HC-0005 is class 3: nothing of the chosen class matches
+
+    expect(await screen.findByText('Nenhum participante corresponde à busca.')).toBeInTheDocument();
+    expect(chip(/^Sem presença/)).toHaveTextContent('0');
+    expect(chip(/^Sem presença/)).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(/^Encefalopatia hepática grau 1/)).toHaveTextContent('1');
+  });
+});
+
+describe('the range and the pager', () => {
+  it('say where the page is in the total, and the pager follows the total', async () => {
+    const services = fakeServices();
+    services.api.participants = many(PAGE_SIZE + 3);
+    renderWith(services, <ParticipantsScreen />);
+
+    expect(await screen.findByText(`1–${PAGE_SIZE} de ${PAGE_SIZE + 3}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Mais antigos' }));
+
+    expect(
+      await screen.findByText(`${PAGE_SIZE + 1}–${PAGE_SIZE + 3} de ${PAGE_SIZE + 3}`),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mais antigos' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Mais recentes' })).not.toHaveAttribute(
+      'aria-disabled',
+    );
+  });
+
+  it('offer no older page when the total is an exact multiple of the page, and none at all when it fits', async () => {
+    const services = fakeServices();
+    services.api.participants = many(PAGE_SIZE);
+    renderWith(services, <ParticipantsScreen />);
+
+    await screen.findByText(`1–${PAGE_SIZE} de ${PAGE_SIZE}`);
+
+    expect(screen.queryByRole('button', { name: 'Mais antigos' })).not.toBeInTheDocument();
+  });
+
+  it('offer no older page on the last page when the total is an exact multiple of the page', async () => {
+    const services = fakeServices();
+    services.api.participants = many(PAGE_SIZE * 2);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText(`1–${PAGE_SIZE} de ${PAGE_SIZE * 2}`);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mais antigos' }));
+
+    await screen.findByText(`${PAGE_SIZE + 1}–${PAGE_SIZE * 2} de ${PAGE_SIZE * 2}`);
+    expect(screen.getByRole('button', { name: 'Mais antigos' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  it('go back to the first page when the filter changes', async () => {
+    const services = fakeServices();
+    services.api.participants = many(PAGE_SIZE + 3);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText(`1–${PAGE_SIZE} de ${PAGE_SIZE + 3}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Mais antigos' }));
+    await screen.findByText(`${PAGE_SIZE + 1}–${PAGE_SIZE + 3} de ${PAGE_SIZE + 3}`);
+
+    fireEvent.click(chip(/^Encefalopatia hepática grau 1/));
+
+    expect(await screen.findByText(`1–${PAGE_SIZE} de ${PAGE_SIZE + 3}`)).toBeInTheDocument();
+    expect(services.api.listCalls.at(-1)).toEqual({
+      limit: PAGE_SIZE,
+      offset: 0,
+      encephalopathy: 3,
+    });
+  });
+});
+
 describe('registering a participant', () => {
   const open = async () => {
     const services = fakeServices();
@@ -186,6 +406,26 @@ describe('registering a participant', () => {
 
     await screen.findByText('Participante HC-0001 cadastrado.');
     expect(services.api.registered).toHaveLength(1);
+  });
+
+  it('clears the search and the class once someone is registered, so the new participant shows', async () => {
+    const services = fakeServices();
+    services.api.participants = many(3);
+    renderWith(services, <ParticipantsScreen />);
+    await screen.findByText('1–3 de 3');
+    search('0002');
+    await screen.findByText('1–1 de 1');
+    fireEvent.click(screen.getByRole('button', { name: 'Cadastrar participante' }));
+    await screen.findByRole('dialog');
+    fillValidForm();
+
+    fireEvent.submit(
+      screen.getByRole('button', { name: 'Cadastrar' }).closest('form') as HTMLFormElement,
+    );
+
+    expect(await screen.findByText('1–4 de 4')).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Buscar por identificador' })).toHaveValue('');
+    expect(chip(/^Todos/)).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('says nothing was registered when the server cannot be reached, and keeps the form', async () => {

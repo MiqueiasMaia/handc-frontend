@@ -205,3 +205,130 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- the search ---- */
+
+.search {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3) 0 var(--space-12);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--font-size-body-management);
+  border-radius: var(--radius-field);
+}
+
+.searchInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* ---- the classes, as chips above the list: its filter ---- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--font-size-support-management);
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+}
+
+.chip:hover {
+  border-color: var(--muted);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--primary);
+  font-weight: var(--font-weight-value);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chipCount {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- on the phone, a card for each participant ---- */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-inset);
+  background: var(--bg);
+  font-size: var(--font-size-body-management);
+}
+
+.cardLine {
+  color: var(--muted);
+  font-size: var(--font-size-support-management);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The identifier in a card reads from the left like the rest of the card, not centred in a stretched button. */
+.card .open {
+  align-self: flex-start;
+}
+
+/* On the phone the toolbar is a column: the search and the register button each take the full width. */
+@media (max-width: 767px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Its basis of 240 px is a width in a row; in a column it would be a height. */
+  .search {
+    flex: 0 0 auto;
+  }
+
+  .add {
+    width: 100%;
+  }
+}

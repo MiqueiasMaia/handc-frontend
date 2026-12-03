@@ -215,28 +215,30 @@ export function AnalysisScreen({ participantId, captureId }: AnalysisScreenProps
 
       <Card title={t('analysis.summary')}>
         <p className={styles.support}>{t('analysis.summaryNote')}</p>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>{t('analysis.series')}</th>
-              <th>{t('analysis.unit')}</th>
-              <th className={styles.number}>{t('analysis.median')}</th>
-              <th className={styles.number}>{t('analysis.mean')}</th>
-              <th className={styles.number}>{t('analysis.max')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {SERIES_CODES.map((code) => (
-              <tr key={code}>
-                <td>{seriesName(code, t)}</td>
-                <td>{unitName(code, t)}</td>
-                <td className={styles.number}>{format(series[code].summary.median)}</td>
-                <td className={styles.number}>{format(series[code].summary.mean)}</td>
-                <td className={styles.number}>{format(series[code].summary.max)}</td>
+        <div className={styles.scroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>{t('analysis.series')}</th>
+                <th>{t('analysis.unit')}</th>
+                <th className={styles.number}>{t('analysis.median')}</th>
+                <th className={styles.number}>{t('analysis.mean')}</th>
+                <th className={styles.number}>{t('analysis.max')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {SERIES_CODES.map((code) => (
+                <tr key={code}>
+                  <td>{seriesName(code, t)}</td>
+                  <td>{unitName(code, t)}</td>
+                  <td className={styles.number}>{format(series[code].summary.median)}</td>
+                  <td className={styles.number}>{format(series[code].summary.mean)}</td>
+                  <td className={styles.number}>{format(series[code].summary.max)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Card>
 
       <Card title={t('analysis.dabHeading')}>

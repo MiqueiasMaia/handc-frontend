@@ -64,6 +64,8 @@ export interface SeriesAnalysis {
   /** The DAB of the kept frames, from `window.skipStart` onwards. */
   readonly dab: readonly number[];
   readonly summary: { readonly median: number; readonly mean: number; readonly max: number };
+  /** The same DAB divided by the time between the two frames it spans (distance per second). */
+  readonly perSecond: { readonly median: number; readonly mean: number; readonly max: number };
 }
 
 /** A capture analysed over a window. */
@@ -74,6 +76,8 @@ export interface CaptureAnalysis {
   readonly frameCount: number;
   readonly window: { readonly skipStart: number; readonly skipEnd: number };
   readonly timesUs: readonly number[];
+  /** The time between the kept frames, in milliseconds: how regular the sampling was. */
+  readonly intervalMs: { readonly median: number; readonly min: number; readonly max: number };
   readonly series: Readonly<Record<SeriesCode, SeriesAnalysis>>;
 }
 

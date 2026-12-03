@@ -15,6 +15,58 @@ const apply = () => fireEvent.click(screen.getByRole('button', { name: 'Aplicar 
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
+describe('AnalysisScreen: how regular the sampling was', () => {
+  it('says the interval between frames, and is quiet when it is steady', async () => {
+    setup();
+
+    expect(
+      await screen.findByText('Intervalo entre frames: mediana 10 ms (de 10 a 10 ms).'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/O intervalo varia/)).not.toBeInTheDocument();
+  });
+
+  it('warns when the longest interval is much longer than the shortest, and points to the "per second" column', async () => {
+    const services = fakeServices();
+    services.api.participants = [participant(1)];
+    services.api.frameCounts['c-1'] = 24;
+    services.api.intervals['c-1'] = { median: 16.7, min: 10, max: 30 };
+    renderWith(services, <AnalysisScreen participantId="p-1" captureId="c-1" />);
+
+    const line = await screen.findByText(
+      /Intervalo entre frames: mediana 16,7 ms \(de 10 a 30 ms\)\./,
+    );
+
+    expect(line).toHaveTextContent(
+      'O intervalo varia: a captura não guardou todos os frames do sensor',
+    );
+    expect(line).toHaveTextContent('A coluna "por segundo" não.');
+  });
+
+  it.each([
+    ['just under the ratio', { median: 12, min: 10, max: 14.9 }, false],
+    ['just over it', { median: 12, min: 10, max: 15.1 }, true],
+  ])('calls the sampling irregular only past a ratio of %s', async (_name, interval, warns) => {
+    const services = fakeServices();
+    services.api.participants = [participant(1)];
+    services.api.frameCounts['c-1'] = 24;
+    services.api.intervals['c-1'] = interval;
+    renderWith(services, <AnalysisScreen participantId="p-1" captureId="c-1" />);
+    await screen.findByText(/Intervalo entre frames/);
+
+    expect(screen.queryByText(/O intervalo varia/) !== null).toBe(warns);
+  });
+
+  it('has a "per second" column heading and explains it', async () => {
+    setup();
+    await screen.findByText('Analisando os frames 3 a 22 de 24.');
+
+    expect(screen.getByRole('columnheader', { name: 'Mediana por segundo' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/divide cada distância pelo tempo entre os dois frames/),
+    ).toBeInTheDocument();
+  });
+});
+
 describe('AnalysisScreen', () => {
   it('opens with the window the backend chose, and says which frames it analyses', async () => {
     const services = setup();
@@ -34,7 +86,7 @@ describe('AnalysisScreen', () => {
 
     const rows = screen
       .getAllByRole('row')
-      .filter((r) => within(r).queryAllByRole('cell').length === 5);
+      .filter((r) => within(r).queryAllByRole('cell').length === 6);
     expect(rows).toHaveLength(16);
     const first = within(rows[0] as HTMLElement)
       .getAllByRole('cell')
@@ -45,15 +97,16 @@ describe('AnalysisScreen', () => {
       '0,5',
       '0,5',
       '0,5',
+      '50',
     ]);
     const position = within(rows[6] as HTMLElement)
       .getAllByRole('cell')
       .map((c) => c.textContent);
-    expect(position).toEqual(['Mão direita · Palma (posição)', 'mm', '3,5', '3,5', '3,5']);
+    expect(position).toEqual(['Mão direita · Palma (posição)', 'mm', '3,5', '3,5', '3,5', '350']);
     const velocity = within(rows[15] as HTMLElement)
       .getAllByRole('cell')
       .map((c) => c.textContent);
-    expect(velocity).toEqual(['Mão esquerda · Palma (velocidade)', 'mm/s', '8', '8', '8']);
+    expect(velocity).toEqual(['Mão esquerda · Palma (velocidade)', 'mm/s', '8', '8', '8', '800']);
   });
 
   it('draws the three variation charts and the three dispersion charts, as the legacy screen grouped them', async () => {

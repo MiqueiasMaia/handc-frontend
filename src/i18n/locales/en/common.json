@@ -249,7 +249,7 @@
     "mean": "Mean",
     "max": "Maximum",
     "unit": "Unit",
-    "summaryNote": "Each series' variation between frames (DAB) over the window. The median is the figure the study uses.",
+    "summaryNote": "Each series' variation between frames (DAB) over the window. The median is the figure the study uses. The \"per second\" column divides each distance by the time between the two frames, so it does not depend on how many sensor frames were skipped.",
     "dabHeading": "Variation between frames (DAB)",
     "dispersionHeading": "Dispersion (x and y)",
     "frame": "Frame",
@@ -261,7 +261,10 @@
       "leftFingers": "Left hand fingers",
       "palmVelocity": "Palm velocity",
       "palms": "Palm direction and position"
-    }
+    },
+    "medianPerSecond": "Median per second",
+    "interval": "Interval between frames: median {{median}} ms (from {{min}} to {{max}} ms).",
+    "irregular": "The interval varies: the capture did not store every sensor frame, and the DAB depends on that. The \"per second\" column does not."
   },
   "frame": {
     "backTo": "Back to {{label}}"

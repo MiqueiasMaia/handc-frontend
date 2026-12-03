@@ -249,7 +249,7 @@
     "mean": "Média",
     "max": "Máximo",
     "unit": "Unidade",
-    "summaryNote": "A variação entre frames (DAB) de cada série na janela. A mediana é o valor que o estudo usa.",
+    "summaryNote": "A variação entre frames (DAB) de cada série na janela. A mediana é o valor que o estudo usa. A coluna \"por segundo\" divide cada distância pelo tempo entre os dois frames, então não depende de quantos frames do sensor foram pulados.",
     "dabHeading": "Variação entre frames (DAB)",
     "dispersionHeading": "Dispersão (x e y)",
     "frame": "Frame",
@@ -261,7 +261,10 @@
       "leftFingers": "Dedos da mão esquerda",
       "palmVelocity": "Velocidade das palmas",
       "palms": "Direção e posição das palmas"
-    }
+    },
+    "medianPerSecond": "Mediana por segundo",
+    "interval": "Intervalo entre frames: mediana {{median}} ms (de {{min}} a {{max}} ms).",
+    "irregular": "O intervalo varia: a captura não guardou todos os frames do sensor, e o DAB depende disso. A coluna \"por segundo\" não."
   },
   "frame": {
     "backTo": "Voltar para {{label}}"

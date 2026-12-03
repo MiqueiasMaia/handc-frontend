@@ -74,6 +74,7 @@ export function analysisOf(
   captureId: string,
   frameCount: number,
   window: { skipStart: number; skipEnd: number },
+  intervalMs: { median: number; min: number; max: number } = { median: 10, min: 10, max: 10 },
 ): CaptureAnalysis {
   const kept = frameCount - window.skipStart - window.skipEnd;
   const series = {} as Record<SeriesCode, SeriesAnalysis>;
@@ -84,6 +85,8 @@ export function analysisOf(
       y: Array.from({ length: frameCount }, (_, frame) => 2 * frame),
       dab: Array.from({ length: kept }, () => value),
       summary: { median: value, mean: value, max: value },
+      // Frames 10 ms apart: the distance per second is the DAB times 100.
+      perSecond: { median: value * 100, mean: value * 100, max: value * 100 },
     };
   });
   return {
@@ -93,6 +96,7 @@ export function analysisOf(
     frameCount,
     window,
     timesUs: Array.from({ length: frameCount }, (_, frame) => 1_000_000 + frame * 10_000),
+    intervalMs,
     series,
   };
 }
@@ -113,6 +117,8 @@ export class FakeApi implements HandcApi {
     window: { skipStart?: number; skipEnd?: number } | undefined;
   }[] = [];
   analysisError: ApiError | null = null;
+  /** The interval summary a capture's analysis reports; 10 ms steady when not set. */
+  intervals: Record<string, { median: number; min: number; max: number }> = {};
   /** Called for each recordCapture; throw to simulate a failure. */
   onRecord: (call: CaptureCall) => { alreadyRecorded: boolean } = () => ({
     alreadyRecorded: false,
@@ -167,7 +173,7 @@ export class FakeApi implements HandcApi {
     if (used.skipStart < 1 || used.skipEnd < 0 || used.skipStart + used.skipEnd >= frames) {
       return Promise.reject(new ApiError(400, 'invalid-dab-window'));
     }
-    return Promise.resolve(analysisOf(captureId, frames, used));
+    return Promise.resolve(analysisOf(captureId, frames, used, this.intervals[captureId]));
   };
 
   recordCapture: HandcApi['recordCapture'] = (input) => {

@@ -20,6 +20,12 @@
   font-size: var(--font-size-body-management);
 }
 
+.warning {
+  margin: 0 0 var(--space-3);
+  color: var(--warning);
+  font-size: var(--font-size-body-management);
+}
+
 .problem {
   margin: 0 0 var(--space-3);
   color: var(--danger);

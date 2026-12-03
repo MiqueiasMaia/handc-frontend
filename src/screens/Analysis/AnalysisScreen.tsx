@@ -27,6 +27,9 @@ type Load =
   | { readonly status: 'error'; readonly notFound: boolean }
   | { readonly status: 'ready'; readonly analysis: CaptureAnalysis };
 
+/** How much longer than the shortest interval the longest may be before the sampling is called irregular. */
+export const IRREGULAR_RATIO = 1.5;
+
 const FINGERS = (hand: 'd' | 'e'): SeriesCode[] =>
   [1, 2, 3, 4, 5].map((n) => `${hand}${n}` as SeriesCode);
 
@@ -141,7 +144,9 @@ export function AnalysisScreen({ participantId, captureId }: AnalysisScreenProps
     );
   }
 
-  const { window: used, series } = load.analysis;
+  const { window: used, series, intervalMs } = load.analysis;
+  // Frames the sensor reported but the capture never stored make some intervals twice the others: the DAB follows them.
+  const irregular = intervalMs.min > 0 && intervalMs.max / intervalMs.min > IRREGULAR_RATIO;
   const dab = (codes: SeriesCode[], withHand: boolean) =>
     codes.map((code) => ({
       key: code,
@@ -211,6 +216,14 @@ export function AnalysisScreen({ participantId, captureId }: AnalysisScreenProps
             total: load.analysis.frameCount,
           })}
         </p>
+        <p className={irregular ? styles.warning : styles.support}>
+          {t('analysis.interval', {
+            median: format(load.analysis.intervalMs.median),
+            min: format(load.analysis.intervalMs.min),
+            max: format(load.analysis.intervalMs.max),
+          })}
+          {irregular && ` ${t('analysis.irregular')}`}
+        </p>
       </Card>
 
       <Card title={t('analysis.summary')}>
@@ -224,6 +237,7 @@ export function AnalysisScreen({ participantId, captureId }: AnalysisScreenProps
                 <th className={styles.number}>{t('analysis.median')}</th>
                 <th className={styles.number}>{t('analysis.mean')}</th>
                 <th className={styles.number}>{t('analysis.max')}</th>
+                <th className={styles.number}>{t('analysis.medianPerSecond')}</th>
               </tr>
             </thead>
             <tbody>
@@ -234,6 +248,7 @@ export function AnalysisScreen({ participantId, captureId }: AnalysisScreenProps
                   <td className={styles.number}>{format(series[code].summary.median)}</td>
                   <td className={styles.number}>{format(series[code].summary.mean)}</td>
                   <td className={styles.number}>{format(series[code].summary.max)}</td>
+                  <td className={styles.number}>{format(series[code].perSecond.median)}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,7 +1,8 @@
 /*
  * The login, as in the stroke project: the dark navy panel with the brand beside the sign-in form.
  * The panel's brand scales with the panel, by its width or height, whichever binds (min of cqw and cqh).
- * The stroke project's photograph and the consortium's marks are its own content and are not used here.
+ * The panel shows handC's own photograph (src/assets/login) under a navy veil; the stroke project's photograph and
+ * the consortium's marks are its own content and are not used here.
  */
 .screen {
   display: grid;
@@ -15,8 +16,20 @@
 .panel {
   position: relative;
   overflow: hidden;
-  background: var(--login-panel);
+  background-color: var(--login-panel);
+  background-image: url('../../assets/login/figure.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   container-type: size;
+}
+
+/* A veil of the panel's own navy over the photograph, so the brand stays legible. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--login-veil);
 }
 
 .panelBrand {

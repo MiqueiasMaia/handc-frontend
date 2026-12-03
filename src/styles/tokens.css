@@ -171,6 +171,8 @@
    * institutional strip at the panel's foot scales with it the same way.
    */
   --login-panel: #0e1b30;
+  /* The navy laid over the login photograph so the brand stays legible. */
+  --login-veil: rgba(14, 27, 48, 0.62);
   --login-panel-ink: #f3f4f6;
   --login-panel-muted: rgba(243, 244, 246, 0.72);
   --login-panel-mark: var(--brand);

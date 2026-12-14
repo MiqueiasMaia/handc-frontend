@@ -1,59 +1,18 @@
+@import './biofor-tokens.css';
+
 /**
  * Design tokens — the system's visual language, docs/console/visual-reference.md
- * (decisions 48, 58 and 59). This is the one file allowed to write a raw
+ * of the stroke project (decisions 48, 58 and 59). This is the one file allowed to write a raw
  * colour, radius, shadow, or spacing value (see .stylelintignore); everywhere
  * else must reference these custom properties instead.
+ *
+ * The colours and typefaces come from the Biofor tokens (./biofor-tokens.css, generated from
+ * bio-for-devs/design; decision F26): --fg, --muted, --line, --bg, --surface, --accent, --primary,
+ * --brand, the four states and their -ink, -bg, -line and -dot, and --disabled-*. Edit them
+ * there, never here. This file keeps HandC's own shape, spacing, type sizes and login panel.
  */
 :root {
-  /* visual-reference.md, "Tokens" — verbatim (navy and brick, decisions 584 and 585 of proposals/visual-v2.md) */
-  --fg: #131c2b;
-  --muted: #646e7d;
-  --line: #dce0e6;
-  --bg: #f3f4f6;
-  --surface: #ffffff;
-  /* Action blue: links, focus, selection, the active tab. */
-  --accent: #24508f;
-  /* Study blue: the primary button's fill, the active rail item, the mark. */
-  --primary: #13294b;
-  /* The primary button under the pointer (decision 594). */
-  --primary-hover: #1c365f;
-  /* Brick: the brand only (the login's mark, the rail's active indicator, chart highlights); never text or a state. */
-  --brand: #d64a1e;
-  /* Done is navy with a check: there is no green success. */
-  --success: #13294b;
-  --warning: #8a5a00;
-  /* The warning's dot, beside its text. */
-  --warning-dot: #d9a21b;
-  --danger: #b42318;
-  --neutral: #646e7d;
-  /* A badge's dot on the neutral state; each state's text inside a badge (decision 597). */
-  --neutral-dot: #858e9b;
-  --success-ink: #1c365f;
-  --warning-ink: #5c3d00;
-  --danger-ink: #7a1f14;
-  --neutral-ink: #39424f;
-  /* A disabled button in the management areas: grey, its reason beside it (decision 594). */
-  --disabled-bg: #dce0e6;
-  --disabled-fg: #858e9b;
-
-  /*
-   * Each state's own background (decision 585), and its border at about 30%
-   * of its colour (decision 64); the accent's background for selection.
-   * Disabled is 50% opacity, not a colour.
-   */
-  --success-bg: #eaf0f8;
-  --success-line: rgba(19, 41, 75, 0.3);
-  --warning-bg: #fbf3dc;
-  --warning-line: rgba(138, 90, 0, 0.3);
-  --danger-bg: #fbede9;
-  --danger-line: rgba(180, 35, 24, 0.3);
-  --neutral-bg: #f3f4f6;
-  --neutral-line: rgba(100, 110, 125, 0.3);
-  --accent-bg: #eaf0f8;
-  /* Blue 200: the ring around a segmented control's chosen pill (decision 847 of proposals/visual-v3.md). */
-  --accent-ring: #b7c8e2;
-  /* Blue 100: the soft ring around a filter that is on (decision 847). */
-  --accent-ring-soft: #d6e1f0;
+  /* Disabled is 50% opacity, not a colour. */
   --opacity-disabled: 0.5;
 
   /* visual-reference.md, "Shape and depth" (decisions 427 and 586): rounded surfaces with
@@ -76,7 +35,7 @@
   --radius-tag: 6px;
   /* The round tile an indicator's icon sits in. */
   --icon-tile: 36px;
-  --shadow-overlay: 0 8px 24px rgba(19, 28, 43, 0.12);
+  --shadow-overlay: 0 8px 24px var(--shadow-color);
   /* The management areas' surfaces: cards, panels and dialogs round at 12 px (decision 861, revising 580's 16). */
   --radius-surface-management: 12px;
 
@@ -98,13 +57,9 @@
    * therapist at arm's length (docs/console/design.md, "Visual system"); the
    * management areas' own sizes follow (decisions 62 and 66).
    */
-  --font-family-base:
-    'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
 
   /* The "Biofor Motion" wordmark only, in the Biofor family's typeface
      (docs/console/proposals/management-scope.md, decision 98). */
-  --font-family-brand: 'Stack Sans Text', var(--font-family-base);
   --font-weight-brand: 700;
   --letter-spacing-brand: -0.01em;
 
@@ -170,11 +125,11 @@
    * figure does, by the panel's width or height, whichever binds; the
    * institutional strip at the panel's foot scales with it the same way.
    */
-  --login-panel: #0e1b30;
+  --login-panel: var(--navy-deep);
   /* The navy laid over the login photograph so the brand stays legible. */
-  --login-veil: rgba(14, 27, 48, 0.62);
-  --login-panel-ink: #f3f4f6;
-  --login-panel-muted: rgba(243, 244, 246, 0.72);
+  --login-veil: rgba(8, 24, 42, 0.62);
+  --login-panel-ink: var(--on-navy);
+  --login-panel-muted: var(--on-navy-muted);
   --login-panel-mark: var(--brand);
   --login-brand-gap: min(2.9cqw, 2.74cqh);
   --login-brand-line-gap: min(2.4cqw, 2.26cqh);
